@@ -1,0 +1,3484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tutor IA - Tu Tutor Personal de IA</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Custom properties for theme customization */
+        :root {
+            --primary-color: #ff2e93;
+            --primary-hover: #e01a7b;
+            --primary-glow: rgba(255, 46, 147, 0.3);
+            --secondary-color: #7b2cbf;
+            --bg-gradient-start: #fff5f8;
+            --bg-gradient-end: #ffd6e8;
+            --glass-bg: rgba(255, 255, 255, 0.75);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-main: #2b1022;
+            --text-muted: #6e465f;
+            --card-shadow: 0 8px 32px 0 rgba(255, 46, 147, 0.08);
+            --accent-yellow: #fff37a;
+            --font-primary: 'Outfit', sans-serif;
+            --font-heading: 'Quicksand', sans-serif;
+        }
+
+        /* Preset Themes classes */
+        [data-theme-style="violet"] {
+            --primary-color: #7b2cbf;
+            --primary-hover: #5a189a;
+            --primary-glow: rgba(123, 44, 191, 0.3);
+            --bg-gradient-start: #f7f0fc;
+            --bg-gradient-end: #e5d1fa;
+            --text-main: #1d0a34;
+            --text-muted: #533e6f;
+            --card-shadow: 0 8px 32px 0 rgba(123, 44, 191, 0.08);
+        }
+
+        [data-theme-style="sky"] {
+            --primary-color: #0077b6;
+            --primary-hover: #0096c7;
+            --primary-glow: rgba(0, 119, 182, 0.3);
+            --bg-gradient-start: #f0f8ff;
+            --bg-gradient-end: #d0e8ff;
+            --text-main: #031c3c;
+            --text-muted: #425875;
+            --card-shadow: 0 8px 32px 0 rgba(0, 119, 182, 0.08);
+        }
+
+        [data-theme-style="emerald"] {
+            --primary-color: #06d6a0;
+            --primary-hover: #05b386;
+            --primary-glow: rgba(6, 214, 160, 0.3);
+            --bg-gradient-start: #f2fbf7;
+            --bg-gradient-end: #d6f6eb;
+            --text-main: #022b20;
+            --text-muted: #3a5c53;
+            --card-shadow: 0 8px 32px 0 rgba(6, 214, 160, 0.08);
+        }
+
+        [data-theme-style="sunset"] {
+            --primary-color: #f77f00;
+            --primary-hover: #fcbf49;
+            --primary-glow: rgba(247, 127, 0, 0.3);
+            --bg-gradient-start: #fff9f0;
+            --bg-gradient-end: #ffe6cf;
+            --text-main: #331800;
+            --text-muted: #6e4c30;
+            --card-shadow: 0 8px 32px 0 rgba(247, 127, 0, 0.08);
+        }
+
+        /* Global Reset */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: var(--text-main);
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+            background-attachment: fixed;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        /* Floating background shapes */
+        .bg-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        .shape-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--primary-color);
+            top: -100px;
+            right: -100px;
+        }
+
+        .shape-2 {
+            width: 500px;
+            height: 500px;
+            background: #ff75c3;
+            bottom: -150px;
+            left: -150px;
+            animation-delay: -5s;
+        }
+
+        .shape-3 {
+            width: 300px;
+            height: 300px;
+            background: #ffadad;
+            top: 40%;
+            left: 30%;
+            opacity: 0.2;
+            animation-delay: -10s;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(50px) scale(1.1); }
+        }
+
+        /* Glassmorphism utility */
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--card-shadow);
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 12px 24px;
+            border-radius: 30px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 1rem;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            gap: 8px;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-hover) 100%);
+            color: white;
+            box-shadow: 0 4px 15px var(--primary-glow);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px var(--primary-glow);
+            filter: brightness(1.05);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--glass-border);
+            color: var(--text-main);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-1px);
+        }
+
+        .btn-danger {
+            background: #ff4d4d;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #e60000;
+            transform: translateY(-1px);
+        }
+
+        .btn-premium {
+            background: linear-gradient(135deg, #ffd700 0%, #ff8c00 100%);
+            color: #4a2f00;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            font-weight: 800;
+        }
+
+        .btn-premium:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 6px 22px rgba(255, 215, 0, 0.6);
+        }
+
+        .btn-block {
+            display: flex;
+            width: 100%;
+        }
+
+        .btn-sm {
+            padding: 8px 16px;
+            font-size: 0.85rem;
+        }
+
+        .btn-lg {
+            padding: 16px 32px;
+            font-size: 1.1rem;
+        }
+
+        .btn-icon {
+            background: rgba(255, 255, 255, 0.6);
+            border: 1px solid var(--glass-border);
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.2s ease;
+        }
+
+        .btn-icon:hover {
+            background: white;
+            transform: scale(1.1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .btn-icon.hidden {
+            display: none !important;
+        }
+
+        /* App Container and Views */
+        #app-container {
+            width: 100%;
+            max-width: 1200px;
+            height: 90vh;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+        }
+
+        @media (max-width: 768px) {
+            #app-container {
+                height: 100vh;
+                padding: 10px;
+            }
+        }
+
+        .view {
+            display: none;
+            width: 100%;
+            height: 100%;
+            animation: fadeIn 0.4s ease-out forwards;
+        }
+
+        .view.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sub-view {
+            display: none;
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 20px 0;
+            animation: slideIn 0.3s ease-out forwards;
+        }
+
+        .sub-view.active {
+            display: flex;
+            flex-direction: column;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* 1. LOGIN SCREEN */
+        #login-screen {
+            justify-content: center;
+            align-items: center;
+        }
+
+        .login-card {
+            width: 100%;
+            max-width: 450px;
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+        }
+
+        .login-header {
+            margin-bottom: 30px;
+        }
+
+        .logo-badge {
+            display: inline-flex;
+            position: relative;
+            font-size: 3rem;
+            background: white;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 20px rgba(255, 46, 147, 0.15);
+            margin-bottom: 15px;
+        }
+
+        .logo-sparkle {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            font-size: 1.2rem;
+            animation: spin 6s infinite linear;
+        }
+
+        @keyframes spin {
+            100% { transform: rotate(360deg); }
+        }
+
+        .login-header h1 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            letter-spacing: -0.5px;
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .form-group {
+            text-align: left;
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+            color: var(--text-main);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .input-icon {
+            position: absolute;
+            left: 15px;
+            font-size: 1.1rem;
+            pointer-events: none;
+        }
+
+        .input-wrapper input {
+            width: 100%;
+            padding: 14px 14px 14px 45px;
+            border-radius: 12px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.5);
+            color: var(--text-main);
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper input:focus {
+            background: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 4px var(--primary-glow);
+        }
+
+        .btn-arrow {
+            margin-left: 5px;
+            transition: transform 0.2s ease;
+        }
+
+        .btn:hover .btn-arrow {
+            transform: translateX(4px);
+        }
+
+        .login-footer {
+            margin-top: 30px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        /* 2. APP HEADER */
+        .app-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 25px;
+            border-radius: 20px;
+            margin-bottom: 10px;
+        }
+
+        .header-left, .header-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 800;
+            font-size: 1.4rem;
+            font-family: var(--font-heading);
+        }
+
+        .logo-text {
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .view-title {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 700;
+        }
+
+        .user-display {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.5);
+            padding: 6px 14px;
+            border-radius: 20px;
+            border: 1px solid var(--glass-border);
+            font-size: 0.85rem;
+        }
+
+        .user-email {
+            font-weight: 500;
+            max-width: 150px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        @media (max-width: 768px) {
+            .user-email {
+                display: none;
+            }
+        }
+
+        /* 3. DASHBOARD VIEW (COURSES) */
+        .dashboard-intro {
+            margin-bottom: 25px;
+        }
+
+        .dashboard-intro h2 {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 800;
+            margin-bottom: 6px;
+        }
+
+        .dashboard-intro p {
+            color: var(--text-muted);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            padding-bottom: 20px;
+        }
+
+        .course-card {
+            border-radius: 20px;
+            padding: 24px;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 24px rgba(255, 46, 147, 0.12);
+            border-color: var(--primary-color);
+        }
+
+        .course-card::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: var(--primary-color);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .course-card:hover::after {
+            opacity: 1;
+        }
+
+        /* Dynamic border highlighting depending on card tags */
+        .course-card[data-course-id="ciencia"]::after { background-color: #06d6a0; }
+        .course-card[data-course-id="matematica"]::after { background-color: #4361ee; }
+        .course-card[data-course-id="ingles"]::after { background-color: #ffb703; }
+        .course-card[data-course-id="dpsc"]::after { background-color: #7209b7; }
+        .course-card[data-course-id="comunicacion"]::after { background-color: #f72585; }
+        .course-card[data-course-id="ef"]::after { background-color: #ef476f; }
+        .course-card[data-course-id="arte"]::after { background-color: #ff9f1c; }
+
+        .course-icon-bg {
+            width: 60px;
+            height: 60px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.2rem;
+            background: rgba(255, 255, 255, 0.6);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.03);
+        }
+
+        .course-info h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            font-weight: 800;
+            margin-bottom: 2px;
+        }
+
+        .course-subject-lbl {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .course-info p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        .course-action {
+            margin-top: auto;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .course-card:hover .course-action {
+            gap: 10px;
+        }
+
+        /* 4. CHAT VIEW LAYOUT */
+        .chat-layout {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 20px;
+            height: 100%;
+            flex-grow: 1;
+        }
+
+        @media (max-width: 768px) {
+            .chat-layout {
+                grid-template-columns: 1fr;
+                grid-template-rows: auto 1fr;
+                gap: 10px;
+            }
+        }
+
+        /* Helper Sidebar */
+        .helper-buttons-sidebar {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .sidebar-title {
+            font-size: 0.7rem;
+            text-transform: uppercase;
+            font-weight: 800;
+            color: var(--text-muted);
+            letter-spacing: 1px;
+        }
+
+        @media (max-width: 768px) {
+            .helper-buttons-sidebar {
+                flex-direction: row;
+                width: 100%;
+                overflow-x: auto;
+                padding: 5px 0;
+                justify-content: flex-start;
+                align-items: center;
+            }
+            
+            .sidebar-title {
+                display: none;
+            }
+        }
+
+        .helper-buttons-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            width: 100%;
+        }
+
+        @media (max-width: 768px) {
+            .helper-buttons-list {
+                flex-direction: row;
+                gap: 8px;
+                width: auto;
+            }
+        }
+
+        /* Helper buttons: circular, specific colors */
+        .helper-btn {
+            width: 54px;
+            height: 54px;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            position: relative;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .helper-btn:hover {
+            transform: scale(1.15) translateY(-2px);
+            z-index: 10;
+        }
+
+        .helper-btn.active {
+            transform: scale(1.15);
+            border-color: #fff;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15), 0 0 0 4px var(--mode-color);
+        }
+
+        /* Color codes for AI helper buttons */
+        .helper-interna { --mode-color: #ffca3a; background: #ffca3a; }
+        .helper-brujula { --mode-color: #1976d2; background: #90caf9; }
+        .helper-pista { --mode-color: #ff9100; background: #ffcc80; }
+        .helper-detective { --mode-color: #7b2cbf; background: #e0b1cb; }
+        .helper-traductora { --mode-color: #2ec4b6; background: #cbf3f0; }
+        .helper-organizadora { --mode-color: #ff007f; background: #ffb3d9; }
+        .helper-entrenadora { --mode-color: #ff4d4d; background: #ffb3b3; }
+        .helper-companera { --mode-color: #00b4d8; background: #90e0ef; }
+
+        /* Custom tooltip */
+        .helper-btn .tooltip {
+            visibility: hidden;
+            width: 200px;
+            background-color: #33182b;
+            color: #fff;
+            text-align: left;
+            border-radius: 12px;
+            padding: 10px 14px;
+            position: absolute;
+            z-index: 100;
+            left: 70px;
+            top: 50%;
+            transform: translateY(-50%);
+            opacity: 0;
+            transition: opacity 0.3s, transform 0.3s;
+            font-family: var(--font-primary);
+            font-size: 0.8rem;
+            line-height: 1.4;
+            pointer-events: none;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+        }
+
+        .helper-btn .tooltip strong {
+            font-family: var(--font-heading);
+            font-size: 0.9rem;
+            display: inline-block;
+            margin-bottom: 4px;
+        }
+
+        .helper-btn:hover .tooltip {
+            visibility: visible;
+            opacity: 1;
+            transform: translateY(-50%) translateX(5px);
+        }
+
+        @media (max-width: 768px) {
+            .helper-btn .tooltip {
+                left: 50%;
+                top: 60px;
+                transform: translateX(-50%);
+                width: 160px;
+            }
+            .helper-btn:hover .tooltip {
+                transform: translateX(-50%) translateY(5px);
+            }
+        }
+
+        /* Chat container card */
+        .chat-container {
+            border-radius: 24px;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        /* Tutor Information Header bar in Chat */
+        .chat-tutor-bar {
+            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.4);
+            border-bottom: 1px solid var(--glass-border);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .tutor-avatar-wrapper {
+            position: relative;
+        }
+
+        .tutor-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.05);
+        }
+
+        .status-indicator {
+            position: absolute;
+            bottom: 2px;
+            right: 2px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: #00e676;
+            border: 2px solid white;
+        }
+
+        .tutor-meta {
+            flex-grow: 1;
+        }
+
+        .tutor-meta h3 {
+            font-family: var(--font-heading);
+            font-size: 1.2rem;
+            font-weight: 800;
+        }
+
+        .tutor-meta p {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .active-mode-badge {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: var(--primary-light, rgba(255, 46, 147, 0.1));
+            border: 1px solid var(--primary-color);
+            padding: 6px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 700;
+        }
+
+        /* Messages area */
+        .chat-messages {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .message-wrapper {
+            display: flex;
+            width: 100%;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .message-wrapper.student {
+            flex-direction: row-reverse;
+        }
+
+        .message-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+        }
+
+        .message-wrapper.tutor .message-avatar {
+            background: white;
+        }
+
+        .message-wrapper.student .message-avatar {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        .message-bubble {
+            max-width: 70%;
+            padding: 14px 18px;
+            border-radius: 18px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        @media (max-width: 576px) {
+            .message-bubble {
+                max-width: 85%;
+            }
+        }
+
+        .message-wrapper.tutor .message-bubble {
+            background: white;
+            color: var(--text-main);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.02);
+            border-top-left-radius: 4px;
+        }
+
+        .message-wrapper.student .message-bubble {
+            background: var(--primary-color);
+            color: white;
+            box-shadow: 0 4px 12px var(--primary-glow);
+            border-top-right-radius: 4px;
+        }
+
+        .message-time {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+            display: block;
+            text-align: right;
+        }
+
+        .message-wrapper.student .message-time {
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Yellow Highlight styling for IA Interna */
+        mark {
+            background-color: var(--accent-yellow);
+            color: #000;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 500;
+            border-bottom: 2px dashed #ff9100;
+        }
+
+        /* Typing bubble */
+        .typing-indicator {
+            display: flex;
+            gap: 5px;
+            padding: 6px 12px;
+            align-items: center;
+        }
+
+        .typing-dot {
+            width: 8px;
+            height: 8px;
+            background: var(--text-muted);
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+            opacity: 0.4;
+        }
+
+        .typing-dot:nth-child(2) { animation-delay: 0.2s; }
+        .typing-dot:nth-child(3) { animation-delay: 0.4s; }
+
+        @keyframes typing {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); opacity: 1; }
+        }
+
+        /* Input form bar */
+        .chat-input-bar {
+            padding: 16px 24px;
+            background: rgba(255, 255, 255, 0.5);
+            border-top: 1px solid var(--glass-border);
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .chat-input-bar input {
+            flex-grow: 1;
+            padding: 14px 20px;
+            border-radius: 30px;
+            border: 1px solid var(--glass-border);
+            outline: none;
+            font-family: var(--font-primary);
+            font-size: 1rem;
+            background: rgba(255,255,255,0.7);
+            transition: all 0.2s ease;
+        }
+
+        .chat-input-bar input:focus {
+            background: white;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        .btn-send {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--primary-color);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s ease;
+            box-shadow: 0 4px 10px var(--primary-glow);
+        }
+
+        .btn-send:hover {
+            transform: scale(1.08) rotate(15deg);
+            box-shadow: 0 6px 15px var(--primary-glow);
+        }
+
+        .send-icon {
+            font-size: 1.3rem;
+            color: white;
+        }
+
+        /* 5. SETTINGS DRAWER */
+        .drawer {
+            position: fixed;
+            top: 0;
+            right: -450px;
+            width: 420px;
+            height: 100vh;
+            z-index: 2000;
+            box-shadow: -10px 0 30px rgba(0,0,0,0.15);
+            border-left: 1px solid var(--glass-border);
+            display: flex;
+            flex-direction: column;
+            transition: right 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+        }
+
+        @media (max-width: 480px) {
+            .drawer {
+                width: 100%;
+                right: -100%;
+            }
+        }
+
+        .drawer.open {
+            right: 0;
+        }
+
+        .drawer-header {
+            padding: 24px;
+            border-bottom: 3px solid var(--primary-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.5);
+            transition: border-color 0.3s;
+        }
+
+        .drawer-header h3 {
+            font-family: var(--font-heading);
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .btn-icon-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--text-muted);
+            transition: color 0.2s;
+        }
+
+        .btn-icon-close:hover {
+            color: var(--primary-color);
+        }
+
+        .drawer-content {
+            flex-grow: 1;
+            overflow-y: auto;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        /* Drawer Custom Scrollbar */
+        .drawer-content::-webkit-scrollbar {
+            width: 6px;
+        }
+        .drawer-content::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .drawer-content::-webkit-scrollbar-thumb {
+            background: var(--primary-glow);
+            border-radius: 10px;
+        }
+        .drawer-content::-webkit-scrollbar-thumb:hover {
+            background: var(--primary-color);
+        }
+
+        .settings-section {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+            padding-bottom: 20px;
+            border-left: 3px solid transparent;
+            padding-left: 0;
+            transition: border-color 0.3s, padding-left 0.3s;
+        }
+
+        .settings-section:hover {
+            border-left: 3px solid var(--primary-color);
+            padding-left: 10px;
+        }
+
+        .settings-section:last-child {
+            border-bottom: none;
+            padding-bottom: 0;
+        }
+
+        .settings-section h4 {
+            font-family: var(--font-heading);
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            transition: color 0.3s;
+        }
+
+        .section-desc {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+        }
+
+        /* Preset dots */
+        .theme-presets {
+            display: flex;
+            gap: 12px;
+            margin-top: 5px;
+        }
+
+        .theme-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 3px solid white;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            transition: transform 0.2s;
+        }
+
+        .theme-dot:hover {
+            transform: scale(1.15);
+        }
+
+        .theme-dot.active {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15), 0 0 0 2px var(--theme-color);
+            transform: scale(1.1);
+        }
+
+        .dot-pink { --theme-color: #ff2e93; background: #ff2e93; }
+        .dot-violet { --theme-color: #7b2cbf; background: #7b2cbf; }
+        .dot-sky { --theme-color: #0077b6; background: #0077b6; }
+        .dot-emerald { --theme-color: #06d6a0; background: #06d6a0; }
+        .dot-sunset { --theme-color: #f77f00; background: #f77f00; }
+
+        .custom-color-picker {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+
+        .custom-color-picker input[type="color"] {
+            border: none;
+            width: 44px;
+            height: 32px;
+            border-radius: 6px;
+            cursor: pointer;
+            background: none;
+        }
+
+        /* Select Form */
+        .form-select {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            outline: none;
+            font-family: var(--font-primary);
+            background: white;
+        }
+
+        /* Toggle Switches */
+        .toggle-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.9rem;
+        }
+
+        .switch {
+            position: relative;
+            display: inline-block;
+            width: 46px;
+            height: 24px;
+        }
+
+        .switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .3s;
+        }
+
+        .slider:before {
+            position: absolute;
+            content: "";
+            height: 16px;
+            width: 16px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .3s;
+        }
+
+        input:checked + .slider {
+            background-color: var(--primary-color);
+        }
+
+        input:focus + .slider {
+            box-shadow: 0 0 1px var(--primary-color);
+        }
+
+        input:checked + .slider:before {
+            transform: translateX(22px);
+        }
+
+        .slider.round {
+            border-radius: 34px;
+        }
+
+        .slider.round:before {
+            border-radius: 50%;
+        }
+
+        .mt-10 { margin-top: 10px; }
+
+        /* API Key Status */
+        .key-status {
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-top: 5px;
+            color: var(--text-muted);
+        }
+
+        .api-key-section input {
+            width: 100%;
+            padding: 10px 14px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            outline: none;
+        }
+
+        .api-key-section input:focus {
+            border-color: var(--primary-color);
+        }
+
+        /* User Info Panel */
+        .user-info-section p {
+            font-family: monospace;
+            background: rgba(0, 0, 0, 0.05);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            word-break: break-all;
+        }
+
+        /* Button Guide list */
+        .guide-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin-top: 5px;
+        }
+
+        .guide-item {
+            display: flex;
+            gap: 12px;
+            align-items: flex-start;
+        }
+
+        .guide-emoji {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .emoji-yellow { background: #fff9db; color: #f59f00; }
+        .emoji-blue { background: #e7f5ff; color: #1c7ed6; }
+        .emoji-orange { background: #fff4e6; color: #fd7e14; }
+        .emoji-purple { background: #f8f0fc; color: #ae3ec9; }
+        .emoji-green { background: #e6fcf5; color: #0ca678; }
+        .emoji-fuchsia { background: #fff0f6; color: #d6336c; }
+        .emoji-red { background: #fff5f5; color: #fa5252; }
+        .emoji-cyan { background: #e3fafc; color: #15aabf; }
+
+        .guide-item h5 {
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 0.9rem;
+            margin-bottom: 2px;
+        }
+
+        .guide-item p {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            line-height: 1.35;
+        }
+
+        /* Drawer overlay backdrop */
+        .drawer-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(43, 16, 34, 0.2);
+            backdrop-filter: blur(4px);
+            z-index: 1999;
+        }
+
+        .drawer-overlay.active {
+            display: block;
+        }
+
+        /* PREMIUM MODAL */
+        .modal-wrapper {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: 3000;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .modal-wrapper.open {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .modal-card {
+            width: 100%;
+            max-width: 500px;
+            border-radius: 28px;
+            padding: 35px;
+            position: relative;
+            z-index: 3002;
+            animation: zoomIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        @keyframes zoomIn {
+            from { transform: scale(0.9) translateY(10px); opacity: 0; }
+            to { transform: scale(1) translateY(0); opacity: 1; }
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            font-size: 1.4rem;
+            cursor: pointer;
+            color: var(--text-muted);
+        }
+
+        .modal-close:hover {
+            color: var(--primary-color);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .modal-header h3 {
+            font-family: var(--font-heading);
+            font-size: 1.4rem;
+            font-weight: 800;
+        }
+
+        .modal-highlight {
+            font-weight: 600;
+            color: var(--primary-color);
+            margin-bottom: 20px;
+        }
+
+        .premium-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 25px;
+            text-align: left;
+        }
+
+        .premium-features li {
+            font-size: 0.95rem;
+            line-height: 1.4;
+        }
+
+        .price-tag {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            background: rgba(255, 255, 255, 0.6);
+            padding: 15px;
+            border-radius: 16px;
+            border: 1px solid var(--glass-border);
+        }
+
+        .old-price {
+            text-decoration: line-through;
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .new-price {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: #4a2f00;
+            background: linear-gradient(135deg, #ffd700, #ff8c00);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .new-price small {
+            font-size: 0.9rem;
+            -webkit-text-fill-color: var(--text-main);
+        }
+
+        .modal-footer-note {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(43, 16, 34, 0.4);
+            backdrop-filter: blur(8px);
+            z-index: 3001;
+        }
+
+        /* Badge tags inside buttons */
+        .badge {
+            background: white;
+            color: #ff8c00;
+            padding: 2px 6px;
+            border-radius: 10px;
+            font-size: 0.7rem;
+            font-weight: 800;
+        }
+    </style>
+</head>
+<body>
+    <!-- Background dynamic gradient shapes -->
+    <div class="bg-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+
+    <!-- MAIN APP WRAPPER -->
+    <main id="app-container">
+
+        <!-- VIEW 1: LOGIN PORTADA -->
+        <section id="login-screen" class="view active">
+            <div class="login-card glass">
+                <div class="login-header">
+                    <div class="logo-badge">
+                        <span class="logo-emoji">🎓</span>
+                        <span class="logo-sparkle">✨</span>
+                    </div>
+                    <h1 data-i18n="login_title">Tutor IA</h1>
+                    <p class="subtitle" data-i18n="login_subtitle">Tu espacio de aprendizaje guiado por Inteligencia Artificial</p>
+                </div>
+                
+                <form id="login-form">
+                    <div class="form-group">
+                        <label for="login-email" data-i18n="login_email_lbl">Correo Electrónico</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">📧</span>
+                            <input type="email" id="login-email" placeholder="ejemplo@estudiante.edu" required autocomplete="email" data-i18n-placeholder="login_email_placeholder">
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="login-password" data-i18n="login_password_lbl">Contraseña</label>
+                        <div class="input-wrapper">
+                            <span class="input-icon">🔒</span>
+                            <input type="password" id="login-password" placeholder="••••••••" required autocomplete="current-password" data-i18n-placeholder="login_password_placeholder">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-block">
+                        <span data-i18n="login_btn">Ingresar a la Web</span>
+                        <span class="btn-arrow">➔</span>
+                    </button>
+                </form>
+
+                <div class="login-footer">
+                    <p data-i18n="login_footer">Aprende a tu propio ritmo con tutores especializados</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: APP CONTAINER (DASHBOARD & CHAT) -->
+        <section id="main-app" class="view">
+            <!-- Navigation Header -->
+            <header class="app-header glass">
+                <div class="header-left">
+                    <button id="btn-back-dashboard" class="btn-icon hidden" title="Volver a Cursos">
+                        <span class="icon">⬅️</span>
+                    </button>
+                    <div class="header-logo">
+                        <span class="logo-emoji">🎓</span>
+                        <span class="logo-text">Tutor IA</span>
+                    </div>
+                </div>
+
+                <div class="header-center">
+                    <span id="current-view-title" class="view-title" data-i18n="header_choose_course">Elige un Curso</span>
+                </div>
+
+                <div class="header-right">
+                    <div class="user-display">
+                        <span class="user-avatar">👤</span>
+                        <span id="user-email-display" class="user-email">estudiante@tutoria.com</span>
+                    </div>
+                    <button id="btn-toggle-settings" class="btn-icon" title="Configuración">
+                        <span class="icon">⚙️</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- SUB-VIEW 2.1: DASHBOARD (CURSOS) -->
+            <div id="dashboard-view" class="sub-view active">
+                <div class="dashboard-intro">
+                    <h2 data-i18n="dashboard_welcome">¡Hola de nuevo! 👋</h2>
+                    <p data-i18n="dashboard_desc">Selecciona la materia que deseas estudiar hoy. Cada curso tiene un tutor IA preparado para guiarte.</p>
+                </div>
+
+                <div class="courses-grid" id="courses-container">
+                    <!-- Course cards will be injected here via JavaScript -->
+                </div>
+            </div>
+
+            <!-- SUB-VIEW 2.2: CHAT INTERFACE -->
+            <div id="chat-view" class="sub-view">
+                <div class="chat-layout">
+                    
+                    <!-- LEFT COLUMN: VERTICAL HELPER IA BUTTONS -->
+                    <aside class="helper-buttons-sidebar">
+                        <div class="sidebar-title" data-i18n="sidebar_title">Modos IA</div>
+                        <div class="helper-buttons-list">
+                            <!-- Circular helper buttons with tooltips -->
+                            <button class="helper-btn helper-interna active" data-mode="interna" title="IA Interna / Linterna">
+                                <span class="btn-emoji">💡</span>
+                                <span class="tooltip" id="tooltip-interna">
+                                    <strong data-i18n="mode_interna_title">IA Interna 💡</strong><br>
+                                    <span data-i18n="mode_interna_tooltip">Ilumina partes difíciles subrayándolas en amarillo.</span>
+                                </span>
+                            </button>
+
+                            <button class="helper-btn helper-brujula" data-mode="brujula" title="IA Brújula">
+                                <span class="btn-emoji">🧭</span>
+                                <span class="tooltip" id="tooltip-brujula">
+                                    <strong data-i18n="mode_brujula_title">IA Brújula 🧭</strong><br>
+                                    <span data-i18n="mode_brujula_tooltip">Te indica los pasos a seguir sin darte la respuesta.</span>
+                                </span>
+                            </button>
+
+                            <button class="helper-btn helper-pista" data-mode="pista" title="IA Pista">
+                                <span class="btn-emoji">🧩</span>
+                                <span class="tooltip" id="tooltip-pista">
+                                    <strong data-i18n="mode_pista_title">IA Pista 🧩</strong><br>
+                                    <span data-i18n="mode_pista_tooltip">Te da pequeñas pistas si te quedas atascado.</span>
+                                </span>
+                            </button>
+
+                            <button class="helper-btn helper-detective" data-mode="detective" title="IA Detective">
+                                <span class="btn-emoji">🕵️‍♂️</span>
+                                <span class="tooltip" id="tooltip-detective">
+                                    <strong data-i18n="mode_detective_title">IA Detective 🕵️‍♂️</strong><br>
+                                    <span data-i18n="mode_detective_tooltip">Hace preguntas para que tú descubras la respuesta.</span>
+                                </span>
+                            </button>
+
+                            <button class="helper-btn helper-traductora" data-mode="traductora" title="IA Traductora">
+                                <span class="btn-emoji">🗣️</span>
+                                <span class="tooltip" id="tooltip-traductora">
+                                    <strong data-i18n="mode_traductora_title">IA Traductora 🗣️</strong><br>
+                                    <span data-i18n="mode_traductora_tooltip">Explica temas complicados con palabras sencillas.</span>
+                                </span>
+                            </button>
+
+                            <button class="helper-btn helper-organizadora" data-mode="organizadora" title="IA Organizadora">
+                                <span class="btn-emoji">🗂️</span>
+                                <span class="tooltip" id="tooltip-organizadora">
+                                    <strong data-i18n="mode_organizadora_title">IA Organizadora 🗂️</strong><br>
+                                    <span data-i18n="mode_organizadora_tooltip">Ordena tus ideas y ayuda a planificar tareas.</span>
+                                </span>
+                            </button>
+
+                            <button class="helper-btn helper-entrenadora" data-mode="entrenadora" title="IA Entrenadora">
+                                <span class="btn-emoji">🏋️‍♂️</span>
+                                <span class="tooltip" id="tooltip-entrenadora">
+                                    <strong data-i18n="mode_entrenadora_title">IA Entrenadora 🏋️‍♂️</strong><br>
+                                    <span data-i18n="mode_entrenadora_tooltip">Propone ejercicios de práctica y te motiva.</span>
+                                </span>
+                            </button>
+
+                            <button class="helper-btn helper-companera" data-mode="companera" title="IA Compañera de estudio">
+                                <span class="btn-emoji">📚</span>
+                                <span class="tooltip" id="tooltip-companera">
+                                    <strong data-i18n="mode_companera_title">IA Compañera 📚</strong><br>
+                                    <span data-i18n="mode_companera_tooltip">Explica, pregunta y repasa antes de un examen.</span>
+                                </span>
+                            </button>
+                        </div>
+                    </aside>
+
+                    <!-- CENTER COLUMN: THE CHAT WINDOW -->
+                    <section class="chat-container glass">
+                        <!-- Tutor Info Bar -->
+                        <div class="chat-tutor-bar">
+                            <div class="tutor-avatar-wrapper">
+                                <span id="chat-tutor-avatar" class="tutor-avatar">🧪</span>
+                                <span class="status-indicator"></span>
+                            </div>
+                            <div class="tutor-meta">
+                                <h3 id="chat-tutor-name">Tutor de Ciencia</h3>
+                                <p id="chat-tutor-desc">Listo para explorar los misterios del universo contigo</p>
+                            </div>
+                            <div class="active-mode-badge" id="active-mode-display">
+                                <span class="mode-badge-emoji">💡</span>
+                                <span id="active-mode-name" class="mode-badge-name">IA Interna</span>
+                            </div>
+                        </div>
+
+                        <!-- Chat Messages List -->
+                        <div class="chat-messages" id="chat-messages-container">
+                            <!-- Messages will be injected dynamically -->
+                        </div>
+
+                        <!-- Chat Input Bar -->
+                        <form id="chat-input-form" class="chat-input-bar">
+                            <input type="text" id="chat-input-text" placeholder="Escribe tu pregunta o duda aquí..." required autocomplete="off" data-i18n-placeholder="chat_input_placeholder">
+                            <button type="submit" class="btn-send" title="Enviar mensaje">
+                                <span class="send-icon">🚀</span>
+                            </button>
+                        </form>
+                    </section>
+                </div>
+            </div>
+
+            <!-- SETTINGS DRAWER (SLIDE-IN FROM RIGHT) -->
+            <div id="settings-drawer" class="drawer glass">
+                <div class="drawer-header">
+                    <h3 data-i18n="settings_title">Configuración ⚙️</h3>
+                    <button id="btn-close-settings" class="btn-icon-close">✕</button>
+                </div>
+                
+                <div class="drawer-content">
+                    
+                    <!-- 1. Color Customizer -->
+                    <div class="settings-section">
+                        <h4 data-i18n="settings_color_title">Personalizar Color 🎨</h4>
+                        <p class="section-desc" data-i18n="settings_color_desc">Elige un tema predefinido o selecciona tu color favorito.</p>
+                        <div class="theme-presets">
+                            <button class="theme-dot dot-pink active" data-theme="pink" title="Rosa/Fucsia (Default)"></button>
+                            <button class="theme-dot dot-violet" data-theme="violet" title="Violeta Mágico"></button>
+                            <button class="theme-dot dot-sky" data-theme="sky" title="Cielo Inteligente"></button>
+                            <button class="theme-dot dot-emerald" data-theme="emerald" title="Esmeralda Pacífica"></button>
+                            <button class="theme-dot dot-sunset" data-theme="sunset" title="Atardecer Cálido"></button>
+                        </div>
+                        <div class="custom-color-picker">
+                            <label for="color-picker-input" data-i18n="settings_color_lbl">Color Personalizado:</label>
+                            <input type="color" id="color-picker-input" value="#ff2e93">
+                        </div>
+                    </div>
+
+                    <!-- 2. Language Picker -->
+                    <div class="settings-section">
+                        <h4 data-i18n="settings_lang_title">Idioma 🌐</h4>
+                        <select id="settings-language" class="form-select">
+                            <option value="es">Español (Castellano)</option>
+                            <option value="en">English (Inglés)</option>
+                            <option value="fr">Français (Francés)</option>
+                            <option value="pt">Português (Portugués)</option>
+                            <option value="qu">Quechua (Qhichwa)</option>
+                        </select>
+                    </div>
+
+                    <!-- 3. Chat Memory -->
+                    <div class="settings-section">
+                        <h4 data-i18n="settings_memory_title">Memoria de Chat 💾</h4>
+                        <div class="toggle-wrapper">
+                            <span data-i18n="settings_memory_lbl">Recordar historial de conversación</span>
+                            <label class="switch">
+                                <input type="checkbox" id="settings-memory-toggle" checked>
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                        <button id="btn-clear-chat" class="btn btn-secondary btn-sm mt-10" data-i18n="settings_memory_btn">
+                            🗑️ Limpiar Historial Actual
+                        </button>
+                    </div>
+
+                    <!-- 4. Text-To-Speech Voice -->
+                    <div class="settings-section">
+                        <h4 data-i18n="settings_voice_title">Voz (Audio) 🔊</h4>
+                        <div class="toggle-wrapper">
+                            <span data-i18n="settings_voice_lbl">Leer respuestas en voz alta</span>
+                            <label class="switch">
+                                <input type="checkbox" id="settings-voice-toggle">
+                                <span class="slider round"></span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- 5. Gemini API Key Integration (Premium Feature) -->
+                    <div class="settings-section api-key-section">
+                        <h4 data-i18n="settings_gemini_title">Conexión con Gemini API 🔑</h4>
+                        <p class="section-desc" data-i18n="settings_gemini_desc">Ingresa tu clave de Gemini para obtener respuestas reales e inteligentes de Google. Si se deja en blanco, se usará un simulador inteligente.</p>
+                        <div class="input-wrapper">
+                            <input type="password" id="gemini-api-key" placeholder="AIzaSy...">
+                        </div>
+                        <p class="key-status" id="api-key-status">Modo: Simulador local activado 🤖</p>
+                    </div>
+
+                    <!-- 6. Subscription (Fake Button) -->
+                    <div class="settings-section">
+                        <h4 data-i18n="settings_sub_title">Suscripción 💎</h4>
+                        <button id="btn-fake-subscription" class="btn btn-premium btn-block">
+                            <span data-i18n="settings_sub_btn">Obtener Tutor IA Premium</span>
+                            <span class="badge">PRO</span>
+                        </button>
+                    </div>
+
+                    <!-- 7. Session User Email -->
+                    <div class="settings-section user-info-section">
+                        <h4 data-i18n="settings_account_title">Cuenta Iniciada 👤</h4>
+                        <p id="settings-user-email">correo@estudiante.edu</p>
+                        <button id="btn-logout" class="btn btn-danger btn-block mt-10" data-i18n="settings_logout_btn">Cerrar Sesión</button>
+                    </div>
+
+                    <!-- 8. Button Guide -->
+                    <div class="settings-section guide-section">
+                        <h4 data-i18n="settings_guide_title">Guía de Botones IA 📖</h4>
+                        <div class="guide-list">
+                            <div class="guide-item">
+                                <span class="guide-emoji emoji-yellow">💡</span>
+                                <div>
+                                    <h5 data-i18n="guide_interna_h">IA Interna</h5>
+                                    <p data-i18n="guide_interna_p">Subraya en amarillo las partes clave y conceptos difíciles de la respuesta para que los comprendas mejor.</p>
+                                </div>
+                            </div>
+                            <div class="guide-item">
+                                <span class="guide-emoji emoji-blue">🧭</span>
+                                <div>
+                                    <h5 data-i18n="guide_brujula_h">IA Brújula</h5>
+                                    <p data-i18n="guide_brujula_p">Te indica la ruta y los pasos que debes tomar para resolver el ejercicio, sin revelar nunca la respuesta final.</p>
+                                </div>
+                            </div>
+                            <div class="guide-item">
+                                <span class="guide-emoji emoji-orange">🧩</span>
+                                <div>
+                                    <h5 data-i18n="guide_pista_h">IA Pista</h5>
+                                    <p data-i18n="guide_pista_p">Te da una pista pequeña o un empujoncito estratégico cuando te sientes atascado en un problema.</p>
+                                </div>
+                            </div>
+                            <div class="guide-item">
+                                <span class="guide-emoji emoji-purple">🕵️‍♂️</span>
+                                <div>
+                                    <h5 data-i18n="guide_detective_h">IA Detective</h5>
+                                    <p data-i18n="guide_detective_p">Te hace preguntas guiadas y de análisis para que tú mismo descubras el resultado paso a paso.</p>
+                                </div>
+                            </div>
+                            <div class="guide-item">
+                                <span class="guide-emoji emoji-green">🗣️</span>
+                                <div>
+                                    <h5 data-i18n="guide_traductora_h">IA Traductora</h5>
+                                    <p data-i18n="guide_traductora_p">Traduce explicaciones enredadas o conceptos complejos a palabras muy sencillas y ejemplos cotidianos.</p>
+                                </div>
+                            </div>
+                            <div class="guide-item">
+                                <span class="guide-emoji emoji-fuchsia">🗂️</span>
+                                <div>
+                                    <h5 data-i18n="guide_organizadora_h">IA Organizadora</h5>
+                                    <p data-i18n="guide_organizadora_p">Te ayuda a ordenar tus ideas, planificar tus horas de estudio o armar un plan estructurado para tus tareas.</p>
+                                </div>
+                            </div>
+                            <div class="guide-item">
+                                <span class="guide-emoji emoji-red">🏋️‍♂️</span>
+                                <div>
+                                    <h5 data-i18n="guide_entrenadora_h">IA Entrenadora</h5>
+                                    <p data-i18n="guide_entrenadora_p">Te desafía con ejercicios prácticos de diferentes niveles y te da palabras de aliento para motivarte.</p>
+                                </div>
+                            </div>
+                            <div class="guide-item">
+                                <span class="guide-emoji emoji-cyan">📚</span>
+                                <div>
+                                    <h5 data-i18n="guide_companera_h">IA Compañera</h5>
+                                    <p data-i18n="guide_companera_p">Conversa contigo, te toma pequeñas pruebas rápidas y repasa las ideas centrales antes de un examen importante.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+            
+            <!-- Drawer overlay backdrop -->
+            <div id="drawer-overlay" class="drawer-overlay"></div>
+        </section>
+
+        <!-- PREMIUM MODAL -->
+        <div id="premium-modal" class="modal-wrapper">
+            <div class="modal-card glass">
+                <div class="modal-header">
+                    <h3 data-i18n="premium_modal_title">¡Acceso Premium Ilimitado! 💎</h3>
+                    <button id="btn-close-premium" class="modal-close">✕</button>
+                </div>
+                <div class="modal-body">
+                    <p class="modal-highlight" data-i18n="premium_modal_subtitle">Desbloquea todo el potencial de tu aprendizaje con Tutor IA Pro</p>
+                    <ul class="premium-features">
+                        <li data-i18n="premium_feat_1">⚡ Respuestas de IA instantáneas sin límites</li>
+                        <li data-i18n="premium_feat_2">🎤 Interacción por voz de alta fidelidad</li>
+                        <li data-i18n="premium_feat_3">📈 Informes mensuales de progreso</li>
+                        <li data-i18n="premium_feat_4">🎒 Material didáctico descargable</li>
+                        <li data-i18n="premium_feat_5">🏆 Logros, medallas y retos diarios</li>
+                    </ul>
+                    <div class="price-tag">
+                        <span class="old-price">S/ 49.90</span>
+                        <span class="new-price">S/ 19.90 <small data-i18n="premium_price_period">/mes</small></span>
+                    </div>
+                    <button class="btn btn-premium btn-block btn-lg" id="btn-buy-premium" data-i18n="premium_buy_btn">
+                        Comenzar Suscripción Premium 🚀
+                    </button>
+                    <p class="modal-footer-note" data-i18n="premium_footer_note">¡Esta es una demo interactiva! No se realizarán cargos reales.</p>
+                </div>
+            </div>
+            <div class="modal-overlay"></div>
+        </div>
+    </main>
+
+    <!-- App Script -->
+    <script>
+        // Tutor IA - Application Controller
+
+        // 1. STATE & DATA DEFINITIONS
+        // Default Course Layout with Custom Names:
+        // César (Matemática), María Laura (Ciencia), Carla (Inglés), Angela (DPSC), Diego (Comunicación), Alejandro (Educación Física), Alisa (Arte)
+        const COURSES = [
+            { id: "matematica", emoji: "📐", color: "#4361ee" },
+            { id: "ciencia", emoji: "🧪", color: "#06d6a0" },
+            { id: "ingles", emoji: "🇬🇧", color: "#ffb703" },
+            { id: "dpsc", emoji: "⚖️", color: "#7209b7" },
+            { id: "comunicacion", emoji: "📚", color: "#f72585" },
+            { id: "ef", emoji: "🏃", color: "#ef476f" },
+            { id: "arte", emoji: "🎨", color: "#ff9f1c" }
+        ];
+
+        const COURSE_TRANSLATIONS = {
+            es: {
+                matematica: { name: "César", subject: "Matemática", desc: "Tutor César. Apasionado por los números y la geometría. ¡Resolvamos matemáticas paso a paso!", tutorName: "César" },
+                ciencia: { name: "María Laura", subject: "Ciencia y Tecnología", desc: "Tutora María Laura. Experta en física, química y biología. Entendamos el universo juntos.", tutorName: "María Laura" },
+                ingles: { name: "Carla", subject: "Inglés", desc: "Tutora Carla. English native tutor. I will guide you to write and speak English with confidence.", tutorName: "Carla" },
+                dpsc: { name: "Angela", subject: "DPSC", desc: "Tutora Angela. Hablemos de sociedad, ética, valores y convivencia ciudadana.", tutorName: "Angela" },
+                comunicacion: { name: "Diego", subject: "Comunicación", desc: "Tutor Diego. Experto en redacción, análisis literario y ortografía. ¡Hagamos brillar tus textos!", tutorName: "Diego" },
+                ef: { name: "Alejandro", subject: "Educación Física", desc: "Tutor Alejandro. Instructor de salud, deportes, nutrición y rendimiento corporal.", tutorName: "Alejandro" },
+                arte: { name: "Alisa", subject: "Arte y Cultura", desc: "Tutora Alisa. Especialista en dibujo, pintura y las técnicas expresivas creativas.", tutorName: "Alisa" }
+            },
+            en: {
+                matematica: { name: "César", subject: "Mathematics", desc: "Tutor César. Passionate about numbers and geometry. Let's solve math step by step!", tutorName: "César" },
+                ciencia: { name: "María Laura", subject: "Science & Tech", desc: "Tutor María Laura. Expert in physics, chemistry, and biology. Let's understand the universe.", tutorName: "María Laura" },
+                ingles: { name: "Carla", subject: "English", desc: "Tutor Carla. English native tutor. I will guide you to write and speak English with confidence.", tutorName: "Carla" },
+                dpsc: { name: "Angela", subject: "DPSC (Civics)", desc: "Tutor Angela. Let's talk about society, ethics, values, and citizen coexistence.", tutorName: "Angela" },
+                comunicacion: { name: "Diego", subject: "Communication", desc: "Tutor Diego. Expert in writing, literary analysis, and spelling. Let's make your texts shine!", tutorName: "Diego" },
+                ef: { name: "Alejandro", subject: "Physical Education", desc: "Tutor Alejandro. Health, sports, nutrition, and physical fitness coach.", tutorName: "Alejandro" },
+                arte: { name: "Alisa", subject: "Art & Culture", desc: "Tutor Alisa. Specialist in drawing, painting, and creative expressive techniques.", tutorName: "Alisa" }
+            },
+            fr: {
+                matematica: { name: "César", subject: "Mathématiques", desc: "Tuteur César. Passionné par les chiffres et la géométrie. Résolvons les maths pas à pas!", tutorName: "César" },
+                ciencia: { name: "María Laura", subject: "Sciences et Tech", desc: "Tutrice María Laura. Spécialiste en physique, chimie et biologie. Comprenons l'univers.", tutorName: "María Laura" },
+                ingles: { name: "Carla", subject: "Anglais", desc: "Tutrice Carla. English native tutor. I will guide you to write and speak English with confidence.", tutorName: "Carla" },
+                dpsc: { name: "Angela", subject: "DPSC (Civisme)", desc: "Tutrice Angela. Discutons de la société, de l'éthique, des valeurs et du civisme.", tutorName: "Angela" },
+                comunicacion: { name: "Diego", subject: "Communication", desc: "Tuteur Diego. Expert en rédaction, analyse littéraire et orthographe. Faisons briller tes textes!", tutorName: "Diego" },
+                ef: { name: "Alejandro", subject: "Éducation Physique", desc: "Tuteur Alejandro. Entraîneur de santé, sport, nutrition et conditionnement physique.", tutorName: "Alejandro" },
+                arte: { name: "Alisa", subject: "Art et Culture", desc: "Tutrice Alisa. Spécialiste du dessin, de la peinture et des techniques de création.", tutorName: "Alisa" }
+            },
+            pt: {
+                matematica: { name: "César", subject: "Matemática", desc: "Tutor César. Apaixonado por números e geometria. Vamos resolver matemática passo a passo!", tutorName: "César" },
+                ciencia: { name: "María Laura", subject: "Ciência e Tech", desc: "Tutora María Laura. Especialista em física, química e biologia. Entendamos o universo.", tutorName: "María Laura" },
+                ingles: { name: "Carla", subject: "Inglês", desc: "Tutora Carla. English native tutor. I will guide you to write and speak English with confidence.", tutorName: "Carla" },
+                dpsc: { name: "Angela", subject: "DPSC (Cidadania)", desc: "Tutora Angela. Hablemos de sociedade, ética, valores e convivência cidadã.", tutorName: "Angela" },
+                comunicacion: { name: "Diego", subject: "Comunicação", desc: "Tutor Diego. Especialista em redação, análise literária e ortografia. Vamos fazer brilhar seus textos!", tutorName: "Diego" },
+                ef: { name: "Alejandro", subject: "Educação Física", desc: "Tutor Alejandro. Treinador de saúde, esportes, nutrição e condicionamento físico.", tutorName: "Alejandro" },
+                arte: { name: "Alisa", subject: "Arte e Cultura", desc: "Tutora Alisa. Especialista em desenho, pintura e técnicas expressivas criativas.", tutorName: "Alisa" }
+            },
+            qu: {
+                matematica: { name: "César", subject: "Yupay yachay", desc: "César yachachiq. Yupaykunata facilman rurasun!", tutorName: "César" },
+                ciencia: { name: "María Laura", subject: "Yachay mask'ay", desc: "María Laura yachachiq. Tiksimuyumanta yachasun kuska.", tutorName: "María Laura" },
+                ingles: { name: "Carla", subject: "Ingles simi", desc: "Carla yachachiq. Rimayta qillqaytapas confiazawan yachachiyki.", tutorName: "Carla" },
+                dpsc: { name: "Angela", subject: "Runapa wiñaynin", desc: "Angela yachachiq. Convivencia, valores, derechomanta yachachinki.", tutorName: "Angela" },
+                comunicacion: { name: "Diego", subject: "Qillqa yachay", desc: "Diego yachachiq. Qillqayniykikunata llimpinchik.", tutorName: "Diego" },
+                ef: { name: "Alejandro", subject: "Kuyuy yachay", desc: "Alejandro yachachiq. Qhalikaymanta pukllaymanta yachachinki.", tutorName: "Alejandro" },
+                arte: { name: "Alisa", subject: "Llimpiy Yachay", desc: "Alisa yachachiq. Dibujomanta llimpiymantapas yachachinki.", tutorName: "Alisa" }
+            }
+        };
+
+        const WELCOME_MESSAGES = {
+            es: {
+                matematica: "¡Hola! Soy César, tu tutor de Matemáticas. ¿Qué ejercicio o problema matemático tienes hoy? Recuerda que me enfocaré en guiarte paso a paso. 📐🔢",
+                ciencia: "¡Hola! Soy María Laura, tu tutora de Ciencia. ¿Qué misterio científico o fenómeno natural investigaremos hoy? Recuerda cambiar mi modo con los botones de la izquierda. 🧪✨",
+                ingles: "Hi there! I am Carla, your English tutor. What topic would you like to review today? Let's practice writing, vocabulary, or grammar together! 🇬🇧💬",
+                dpsc: "Bienvenido. Soy Angela, tu tutora de DPSC. Aquí analizamos identidad, ciudadanía y valores éticos. ¿Qué tema conversaremos hoy? ⚖️👥",
+                comunicacion: "¡Hola! Soy Diego, tu tutor de Comunicación. Te ayudaré a redactar, analizar lecturas o mejorar tu ortografía. ¿Qué tienes para revisar hoy? 📚✍️",
+                ef: "¡Hola, deportista! Soy Alejandro, tu tutor de Educación Física. Hablemos de nutrición, deportes, ejercicios y anatomía corporal. 🏃💪",
+                arte: "¡Hola! Soy Alisa, tu tutora de Arte y Cultura. Juntos exploraremos técnicas de pintura, dibujo e historia creativa. ¿Qué proyecto traes hoy? 🎨🖌️"
+            },
+            en: {
+                matematica: "Hello! I am César, your Mathematics tutor. What exercise or math problem do you have today? I will guide you step by step. 📐🔢",
+                ciencia: "Hello! I am María Laura, your Science tutor. What scientific mystery or natural phenomenon shall we investigate today? 🧪✨",
+                ingles: "Hi there! I am Carla, your English tutor. What topic would you like to review today? Let's learn and practice English! 🇬🇧💬",
+                dpsc: "Welcome. I am Angela, your Civics tutor. Let's analyze identity, values, and citizenship. What topic shall we discuss today? ⚖️👥",
+                comunicacion: "Hello! I am Diego, your Communication tutor. I will help you write, analyze reading, or spell. What are we reviewing today? 📚✍️",
+                ef: "Hello! I am Alejandro, your Physical Education tutor. Let's talk about sports, fitness, nutrition, and health! 🏃💪",
+                arte: "Hello! I am Alisa, your Art tutor. Together we'll explore drawing, painting, and art history. What's your project today? 🎨🖌️"
+            },
+            fr: {
+                matematica: "Bonjour! Je suis César, ton tuteur de Mathématiques. Quel exercice de maths as-tu aujourd'hui? Allons-y pas à pas! 📐🔢",
+                ciencia: "Bonjour! Je suis María Laura, ta tutrice de Sciences. Quel mystère scientifique ou phénomène allons-nous étudier aujourd'hui? 🧪✨",
+                ingles: "Hi there! I am Carla, your English tutor. Let's practice English grammar, vocabulary, or speaking! 🇬🇧💬",
+                dpsc: "Bienvenue. Je suis Angela, ta tutrice de DPSC. Discutons des valeurs cíviques et de citoyenneté aujourd'hui. ⚖️👥",
+                comunicacion: "Bonjour! Je suis Diego, ton tuteur de Communication. Je t'aiderai à écrire, lire ou corriger l'orthographe. 📚✍️",
+                ef: "Salut! Je suis Alejandro, ton tuteur d'Éducation Physique. Parlons de nutrition, de sports et de santé corporelle! 🏃💪",
+                arte: "Bonjour! Je suis Alisa, ta tutrice d'Art. Explorons ensemble le dessin, la peinture et l'histoire créative. 🎨🖌️"
+            },
+            pt: {
+                matematica: "Olá! Sou César, seu tutor de Matemática. Qual exercício ou problema matemático temos para hoje? Vamos resolver passo a passo! 📐🔢",
+                ciencia: "Olá! Sou María Laura, sua tutora de Ciências. Qual mistério científico ou fenômeno natural investigaremos hoje? 🧪✨",
+                ingles: "Hi there! I am Carla, your English tutor. What topic would you like to review today? Let's practice together! 🇬🇧💬",
+                dpsc: "Boas-vindas. Sou Angela, sua tutora de DPSC. Aqui analisamos cidadania, valores e convivência. O que debateremos hoje? ⚖️👥",
+                comunicacion: "Olá! Sou Diego, seu tutor de Comunicação. Vou te ajudar a redigir textos, interpretar leituras ou melhorar a gramática. 📚✍️",
+                ef: "Olá, atleta! Sou Alejandro, seu tutor de Educação Física. Vamos conversar sobre esportes, exercícios e nutrição corporal! 🏃💪",
+                arte: "Olá! Sou Alisa, sua tutora de Arte. Juntas exploraremos técnicas de desenho, pintura e história da arte. 🎨🖌️"
+            },
+            qu: {
+                matematica: "¡Allillanchu! César kani, yupay yachay yachachiqniyki. ¿Ima yupaytataq rurasun kunan punchay? 📐🔢",
+                ciencia: "¡Allillanchu! María Laura kani, yachay mask'ay yachachiqniyki. ¿Ima sasachakuymantataq yachasun? 🧪✨",
+                ingles: "Hi there! I am Carla, your English tutor. What topic would you like to review today? Let's learn English! 🇬🇧💬",
+                dpsc: "Allillanchu. Angela kani, runapa wiñaynin yachachiq. Convivenciamanta rimanchik. ⚖️👥",
+                comunicacion: "¡Allillanchu! Diego kani, qillqa yachay yachachiq. Qillqayniykita llimpinchik. 📚✍️",
+                ef: "¡Allillanchu pukllaq masi! Alejandro kani. Qhalikaymanta pukllaymantapas yachachinki. 🏃💪",
+                arte: "¡Allillanchu ruraq masi! Alisa kani, llimpiy yachachiq. Dibujomanta llimpiymantapas yachasun. 🎨🖌️"
+            }
+        };
+
+        const LOCALIZATIONS = {
+            es: {
+                login_title: "Tutor IA",
+                login_subtitle: "Tu espacio de aprendizaje guiado por Inteligencia Artificial",
+                login_email_lbl: "Correo Electrónico",
+                login_email_placeholder: "ejemplo@estudiante.edu",
+                login_password_lbl: "Contraseña",
+                login_password_placeholder: "••••••••",
+                login_btn: "Ingresar a la Web",
+                login_footer: "Aprende a tu propio ritmo con tutores especializados",
+                header_choose_course: "Elige un Curso",
+                dashboard_welcome: "¡Hola de nuevo! 👋",
+                dashboard_desc: "Selecciona la materia que deseas estudiar hoy. Cada curso tiene un tutor IA preparado para guiarte.",
+                sidebar_title: "Modos IA",
+                chat_input_placeholder: "Escribe tu pregunta o duda aquí...",
+                settings_title: "Configuración ⚙️",
+                settings_color_title: "Personalizar Color 🎨",
+                settings_color_desc: "Elige un tema predefinido o selecciona tu color favorito.",
+                settings_color_lbl: "Color Personalizado:",
+                settings_lang_title: "Idioma 🌐",
+                settings_memory_title: "Memoria de Chat 💾",
+                settings_memory_lbl: "Recordar historial de conversación",
+                settings_memory_btn: "🗑️ Limpiar Historial Actual",
+                settings_voice_title: "Voz (Audio) 🔊",
+                settings_voice_lbl: "Leer respuestas en voz alta",
+                settings_gemini_title: "Conexión con Gemini API 🔑",
+                settings_gemini_desc: "Ingresa tu clave de Gemini para obtener respuestas reales e inteligentes de Google. Si se deja en blanco, se usará un simulador inteligente.",
+                settings_sub_title: "Suscripción 💎",
+                settings_sub_btn: "Obtener Tutor IA Premium",
+                settings_account_title: "Cuenta Iniciada 👤",
+                settings_logout_btn: "Cerrar Sesión",
+                settings_guide_title: "Guía de Botones IA 📖",
+                
+                // Mode titles
+                mode_interna: "IA Linterna",
+                mode_brujula: "IA Brújula",
+                mode_pista: "IA Pista",
+                mode_detective: "IA Detective",
+                mode_traductora: "IA Traductora",
+                mode_organizadora: "IA Organizadora",
+                mode_entrenadora: "IA Entrenadora",
+                mode_companera: "IA Compañera",
+
+                mode_interna_title: "IA Linterna 💡",
+                mode_interna_tooltip: "Ilumina las partes difíciles de un tema para que los estudiantes entiendan mejor.",
+                mode_brujula_title: "IA Brújula 🧭",
+                mode_brujula_tooltip: "Le indica al estudiante qué pasos seguir sin darle la respuesta directamente.",
+                mode_pista_title: "IA Pista 🧩",
+                mode_pista_tooltip: "Solo da pequeñas pistas cuando alguien se queda atascado buscando la respuesta.",
+                mode_detective_title: "IA Detective 🕵️‍♂️",
+                mode_detective_tooltip: "Hace preguntas para que el estudiante descubra la respuesta por sí mismo.",
+                mode_traductora_title: "IA Traductora 🗣️",
+                mode_traductora_tooltip: "Convierte explicaciones complicadas en palabras sencillas.",
+                mode_organizadora_title: "IA Organizadora 🗂️",
+                mode_organizadora_tooltip: "Ordena las ideas y ayuda a planificar tareas y proyectos.",
+                mode_entrenadora_title: "IA Entrenadora 🏋️‍♂️",
+                mode_entrenadora_tooltip: "Propone ejercicios de práctica y anima al estudiante a seguir aprendiendo.",
+                mode_companera_title: "IA Compañera 📚",
+                mode_companera_tooltip: "Explica, hace preguntas y repasa antes de un examen o evaluación.",
+
+                // Button Guides
+                guide_interna_h: "IA Linterna",
+                guide_interna_p: "Ilumina las partes difíciles de un tema subrayándolas en amarillo para que los estudiantes las entiendan mejor.",
+                guide_brujula_h: "IA Brújula",
+                guide_brujula_p: "Le indica al estudiante qué pasos seguir para resolver el ejercicio, sin entregarle la respuesta directamente.",
+                guide_pista_h: "IA Pista",
+                guide_pista_p: "Solo da pequeñas pistas o pistas estratégicas cortas cuando alguien se queda atascado buscando la respuesta.",
+                guide_detective_h: "IA Detective",
+                guide_detective_p: "Hace preguntas guiadas de análisis para que el estudiante descubra la respuesta por sí mismo.",
+                guide_traductora_h: "IA Traductora",
+                guide_traductora_p: "Convierte explicaciones complicadas y términos enredados en palabras muy sencillas y ejemplos cotidianos.",
+                guide_organizadora_h: "IA Organizadora",
+                guide_organizadora_p: "Ordena las ideas clave en esquemas y ayuda a planificar tareas y proyectos académicos ordenadamente.",
+                guide_entrenadora_h: "IA Entrenadora",
+                guide_entrenadora_p: "Propone ejercicios de práctica del tema y anima enérgicamente al estudiante a seguir aprendiendo.",
+                guide_companera_h: "IA Compañera",
+                guide_companera_p: "Explica brevemente, hace preguntas cortas de repaso y ayuda a repasar los conceptos antes de un examen o evaluación.",
+
+                // Premium Modal
+                premium_modal_title: "¡Acceso Premium Ilimitado! 💎",
+                premium_modal_subtitle: "Desbloquea todo el potencial de tu aprendizaje con Tutor IA Pro",
+                premium_feat_1: "⚡ Respuestas de IA instantáneas sin límites",
+                premium_feat_2: "🎤 Interacción por voz de alta fidelidad",
+                premium_feat_3: "📈 Informes mensuales de progreso",
+                premium_feat_4: "🎒 Material didáctico descargable",
+                premium_feat_5: "🏆 Logros, medallas y retos diarios",
+                premium_price_period: "/mes",
+                premium_buy_btn: "Comenzar Suscripción Premium 🚀",
+                premium_footer_note: "¡Esta es una demo interactiva! No se realizarán cargos reales."
+            },
+            en: {
+                login_title: "Tutor IA",
+                login_subtitle: "Your learning space guided by Artificial Intelligence",
+                login_email_lbl: "Email Address",
+                login_email_placeholder: "example@student.edu",
+                login_password_lbl: "Password",
+                login_password_placeholder: "••••••••",
+                login_btn: "Log In to Web",
+                login_footer: "Learn at your own pace with specialized tutors",
+                header_choose_course: "Choose a Course",
+                dashboard_welcome: "Welcome Back! 👋",
+                dashboard_desc: "Select the subject you want to study today. Each course has an AI tutor ready to guide you.",
+                sidebar_title: "AI Modes",
+                chat_input_placeholder: "Type your question or doubt here...",
+                settings_title: "Settings ⚙️",
+                settings_color_title: "Personalize Color 🎨",
+                settings_color_desc: "Choose a preset theme or pick your favorite custom color.",
+                settings_color_lbl: "Custom Color:",
+                settings_lang_title: "Language 🌐",
+                settings_memory_title: "Chat Memory 💾",
+                settings_memory_lbl: "Remember conversation history",
+                settings_memory_btn: "🗑️ Clear Current History",
+                settings_voice_title: "Voice (Audio) 🔊",
+                settings_voice_lbl: "Read responses out loud",
+                settings_gemini_title: "Gemini API Connection 🔑",
+                settings_gemini_desc: "Enter your Gemini API key to get real, smart responses from Google. If left blank, a smart local simulator will be used.",
+                settings_sub_title: "Subscription 💎",
+                settings_sub_btn: "Get Tutor IA Premium",
+                settings_account_title: "Logged Account 👤",
+                settings_logout_btn: "Log Out",
+                settings_guide_title: "AI Helper Guide 📖",
+
+                // Mode titles
+                mode_interna: "Lantern AI",
+                mode_brujula: "Compass AI",
+                mode_pista: "Clue AI",
+                mode_detective: "Detective AI",
+                mode_traductora: "Translator AI",
+                mode_organizadora: "Organizer AI",
+                mode_entrenadora: "Coach AI",
+                mode_companera: "Partner AI",
+
+                mode_interna_title: "Lantern AI 💡",
+                mode_interna_tooltip: "Illuminates difficult parts of a topic so students understand better.",
+                mode_brujula_title: "Compass AI 🧭",
+                mode_brujula_tooltip: "Indicates to the student which steps to follow without giving the answer directly.",
+                mode_pista_title: "Clue AI 🧩",
+                mode_pista_tooltip: "Only gives small clues when someone gets stuck searching for the answer.",
+                mode_detective_title: "Detective AI 🕵️‍♂️",
+                mode_detective_tooltip: "Asks questions so the student discovers the answer by themselves.",
+                mode_traductora_title: "Translator AI 🗣️",
+                mode_traductora_tooltip: "Converts complicated explanations into simple words.",
+                mode_organizadora_title: "Organizer AI 🗂️",
+                mode_organizadora_tooltip: "Orders ideas and helps plan tasks and projects.",
+                mode_entrenadora_title: "Coach AI 🏋️‍♂️",
+                mode_entrenadora_tooltip: "Proposes practice exercises and encourages the student to keep learning.",
+                mode_companera_title: "Partner AI 📚",
+                mode_companera_tooltip: "Explains, asks questions, and reviews before an exam or evaluation.",
+
+                // Button Guides
+                guide_interna_h: "Lantern AI",
+                guide_interna_p: "Illuminates difficult parts of a topic by underlining them in yellow so students understand them better.",
+                guide_brujula_h: "Compass AI",
+                guide_brujula_p: "Indicates to the student which steps to take to solve the exercise, without delivering the answer directly.",
+                guide_pista_h: "Clue AI",
+                guide_pista_p: "Only gives small clues or short strategic hints when someone gets stuck searching for the answer.",
+                guide_detective_h: "Detective AI",
+                guide_detective_p: "Asks guided analysis questions so the student discovers the answer by themselves.",
+                guide_traductora_h: "Translator AI",
+                guide_traductora_p: "Converts complicated explanations and tangled terms into very simple words and everyday examples.",
+                guide_organizadora_h: "Organizer AI",
+                guide_organizadora_p: "Orders key ideas in diagrams and helps plan tasks and academic projects orderly.",
+                guide_entrenadora_h: "Coach AI",
+                guide_entrenadora_p: "Proposes practice exercises on the topic and energetically encourages the student to keep learning.",
+                guide_companera_h: "Partner AI",
+                guide_companera_p: "Explains briefly, asks short review questions, and helps review concepts before an exam or evaluation.",
+
+                // Premium Modal
+                premium_modal_title: "Unlimited Premium Access! 💎",
+                premium_modal_subtitle: "Unlock your full learning potential with Tutor IA Pro",
+                premium_feat_1: "⚡ Unlimited instant AI responses",
+                premium_feat_2: "🎤 High-fidelity voice interaction",
+                premium_feat_3: "📈 Monthly student progress reports",
+                premium_feat_4: "🎒 Downloadable worksheets & study guides",
+                premium_feat_5: "🏆 Daily challenges, badges & achievements",
+                premium_price_period: "/month",
+                premium_buy_btn: "Start Premium Subscription 🚀",
+                premium_footer_note: "This is an interactive demo! No actual charges will be processed."
+            },
+            fr: {
+                login_title: "Tutor IA",
+                login_subtitle: "Votre espace d'apprentissage guidé par l'Intelligence Artificielle",
+                login_email_lbl: "Adresse Email",
+                login_email_placeholder: "exemple@etudiant.edu",
+                login_password_lbl: "Mot de passe",
+                login_password_placeholder: "••••••••",
+                login_btn: "Se Connecter",
+                login_footer: "Apprenez à votre rythme avec des tuteurs spécialisés",
+                header_choose_course: "Choisissez un Cours",
+                dashboard_welcome: "Bon retour! 👋",
+                dashboard_desc: "Sélectionnez le sujet que vous souhaitez étudier aujourd'hui. Chaque cours a un tuteur IA prêt à vous guider.",
+                sidebar_title: "Modes IA",
+                chat_input_placeholder: "Écrivez votre question ici...",
+                settings_title: "Configuration ⚙️",
+                settings_color_title: "Personnaliser la Couleur 🎨",
+                settings_color_desc: "Choisissez un thème prédéfini ou sélectionnez votre couleur préférée.",
+                settings_color_lbl: "Couleur Personnalisée:",
+                settings_lang_title: "Langue 🌐",
+                settings_memory_title: "Mémoire du Chat 💾",
+                settings_memory_lbl: "Se souvenir de l'historique",
+                settings_memory_btn: "🗑️ Effacer l'Historique Actuel",
+                settings_voice_title: "Voix (Audio) 🔊",
+                settings_voice_lbl: "Lire les réponses à haute voix",
+                settings_gemini_title: "Connexion Gemini API 🔑",
+                settings_gemini_desc: "Entrez votre clé API Gemini pour de vraies réponses intelligentes. Si vide, le simulateur local sera utilisé.",
+                settings_sub_title: "Abonnement 💎",
+                settings_sub_btn: "Obtenir Tutor IA Premium",
+                settings_account_title: "Compte Connecté 👤",
+                settings_logout_btn: "Se Déconnecter",
+                settings_guide_title: "Guide des Boutons IA 📖",
+
+                // Mode titles
+                mode_interna: "IA Lanterne",
+                mode_brujula: "IA Boussole",
+                mode_pista: "IA Indice",
+                mode_detective: "IA Détective",
+                mode_traductora: "IA Traductrice",
+                mode_organizadora: "IA Organisatrice",
+                mode_entrenadora: "IA Coach",
+                mode_companera: "IA Copain",
+
+                mode_interna_title: "IA Lanterne 💡",
+                mode_interna_tooltip: "Éclaire les parties difficiles d'un sujet pour que les étudiants comprennent mieux.",
+                mode_brujula_title: "IA Boussole 🧭",
+                mode_brujula_tooltip: "Indique à l'étudiant les étapes à suivre sans lui donner directement la réponse.",
+                mode_pista_title: "IA Indice 🧩",
+                mode_pista_tooltip: "Donne seulement de petits indices lorsque quelqu'un est bloqué dans sa recherche.",
+                mode_detective_title: "IA Détective 🕵️‍♂️",
+                mode_detective_tooltip: "Pose des questions pour que l'étudiant découvre la réponse par lui-même.",
+                mode_traductora_title: "IA Traductrice 🗣️",
+                mode_traductora_tooltip: "Transforme les explications compliquées en mots simples.",
+                mode_organizadora_title: "IA Organisatrice 🗂️",
+                mode_organizadora_tooltip: "Organise les idées et aide à planifier les tâches et les projets.",
+                mode_entrenadora_title: "IA Coach 🏋️‍♂️",
+                mode_entrenadora_tooltip: "Propose des exercices d'entraînement et encourage l'étudiant à continuer à apprendre.",
+                mode_companera_title: "IA Copain 📚",
+                mode_companera_tooltip: "Explique, pose des questions et révise avant un examen ou une évaluation.",
+
+                // Button Guides
+                guide_interna_h: "IA Lanterne",
+                guide_interna_p: "Éclaire les parties difficiles d'un sujet en les soulignant en jaune pour que les étudiants les comprennent mieux.",
+                guide_brujula_h: "IA Boussole",
+                guide_brujula_p: "Indique à l'étudiant les étapes à suivre pour résoudre l'exercice, sans lui donner la réponse directement.",
+                guide_pista_h: "IA Indice",
+                guide_pista_p: "Donne seulement de petits indices ou de courts indices stratégiques lorsque quelqu'un est bloqué.",
+                guide_detective_h: "IA Détective",
+                guide_detective_p: "Pose des questions d'analyse guidées pour que l'étudiant découvre la réponse par lui-même.",
+                guide_traductora_h: "IA Traductrice",
+                guide_traductora_p: "Transforme les explications compliquées et les termes techniques en mots très simples et exemples concrets.",
+                guide_organizadora_h: "IA Organisatrice",
+                guide_organizadora_p: "Organise les idées clés sous forme de schémas et aide à planifier les tâches et projets académiques.",
+                guide_entrenadora_h: "IA Coach",
+                guide_entrenadora_p: "Propose des exercices pratiques sur le sujet et encourage vivement l'étudiant à continuer d'apprendre.",
+                guide_companera_h: "IA Copain",
+                guide_companera_p: "Explique brièvement, pose des questions de révision et aide à réviser avant un examen ou une évaluation.",
+
+                // Premium Modal
+                premium_modal_title: "Accès Premium Illimité! 💎",
+                premium_modal_subtitle: "Débloquez votre plein potentiel d'apprentissage avec Tutor IA Pro",
+                premium_feat_1: "⚡ Réponses IA instantanées et illimitées",
+                premium_feat_2: "🎤 Interaction vocale haute fidélité",
+                premium_feat_3: "📈 Rapports mensuels de progression",
+                premium_feat_4: "🎒 Fiches d'exercices téléchargeables",
+                premium_feat_5: "🏆 Défis quotidiens et badges de réussite",
+                premium_price_period: "/mois",
+                premium_buy_btn: "Démarrer l'Abonnement Premium 🚀",
+                premium_footer_note: "C'est une démo interactive! Aucun frais réel ne sera facturé."
+            },
+            pt: {
+                login_title: "Tutor IA",
+                login_subtitle: "Seu espaço de aprendizagem guiado por Inteligência Artificial",
+                login_email_lbl: "E-mail",
+                login_email_placeholder: "exemplo@estudante.edu",
+                login_password_lbl: "Senha",
+                login_password_placeholder: "••••••••",
+                login_btn: "Entrar no Website",
+                login_footer: "Aprenda no seu próprio ritmo com tutores especializados",
+                header_choose_course: "Escolha um Curso",
+                dashboard_welcome: "Olá novamente! 👋",
+                dashboard_desc: "Selecione a matéria que deseja estudar hoje. Cada curso tem um tutor IA pronto para te guiar.",
+                sidebar_title: "Modos IA",
+                chat_input_placeholder: "Escreva sua dúvida ou pergunta aqui...",
+                settings_title: "Configuração ⚙️",
+                settings_color_title: "Personalizar Cor 🎨",
+                settings_color_desc: "Escolha um tema predefinido ou selecione sua cor favorita.",
+                settings_color_lbl: "Cor Personalizada:",
+                settings_lang_title: "Idioma 🌐",
+                settings_memory_title: "Memória de Chat 💾",
+                settings_memory_lbl: "Lembrar histórico de conversa",
+                settings_memory_btn: "🗑️ Limpar Histórico Atual",
+                settings_voice_title: "Voz (Áudio) 🔊",
+                settings_voice_lbl: "Ler respostas em voz alta",
+                settings_gemini_title: "Conexão Gemini API 🔑",
+                settings_gemini_desc: "Insira sua chave API do Gemini para respostas reais e inteligentes da Google. Se em branco, usará o simulador.",
+                settings_sub_title: "Assinatura 💎",
+                settings_sub_btn: "Obtener Tutor IA Premium",
+                settings_account_title: "Conta Logada 👤",
+                settings_logout_btn: "Encerrar Sessão",
+                settings_guide_title: "Guia de Botões IA 📖",
+
+                // Mode titles
+                mode_interna: "IA Lanterna",
+                mode_brujula: "IA Bússola",
+                mode_pista: "IA Dica",
+                mode_detective: "IA Detetive",
+                mode_traductora: "IA Tradutora",
+                mode_organizadora: "IA Organizadora",
+                mode_entrenadora: "IA Treinadora",
+                mode_companera: "IA Companheira",
+
+                mode_interna_title: "IA Lanterna 💡",
+                mode_interna_tooltip: "Ilumina as partes difíceis de um tema para que os estudantes compreendam melhor.",
+                mode_brujula_title: "IA Bússola 🧭",
+                mode_brujula_tooltip: "Indica ao estudante os passos a seguir sem lhe dar diretamente a resposta.",
+                mode_pista_title: "IA Dica 🧩",
+                mode_pista_tooltip: "Apenas fornece pequenas dicas quando alguém fica preso procurando a resposta.",
+                mode_detective_title: "IA Detetive 🕵️‍♂️",
+                mode_detective_tooltip: "Faz perguntas para que o estudante descubra a resposta por si mesmo.",
+                mode_traductora_title: "IA Tradutora 🗣️",
+                mode_traductora_tooltip: "Converte explicações complicadas em palavras simples.",
+                mode_organizadora_title: "IA Organizadora 🗂️",
+                mode_organizadora_tooltip: "Organiza as ideias e ajuda a planejar tarefas e projetos.",
+                mode_entrenadora_title: "IA Treinadora 🏋️‍♂️",
+                mode_entrenadora_tooltip: "Propõe exercícios práticos e incentiva o estudante a continuar aprendendo.",
+                mode_companera_title: "IA Companheira 📚",
+                mode_companera_tooltip: "Explica, faz perguntas e revisa antes de um exame ou avaliação.",
+
+                // Button Guides
+                guide_interna_h: "IA Lanterna",
+                guide_interna_p: "Ilumina as partes difíceis de um tema sublinhando-as em amarelo para que os estudantes compreendam melhor.",
+                guide_brujula_h: "IA Bússola",
+                guide_brujula_p: "Indica ao estudante os passos a seguir para resolver o exercício, sem dar a resposta diretamente.",
+                guide_pista_h: "IA Dica",
+                guide_pista_p: "Apenas fornece pequenas dicas ou curtas dicas estratégicas quando alguém fica travado.",
+                guide_detective_h: "IA Detetive",
+                guide_detective_p: "Faz perguntas reflexivas orientadas para que o estudante encontre o resultado sozinho.",
+                guide_traductora_h: "IA Tradutora",
+                guide_traductora_p: "Simplifica conceitos complicados e termos confusos em termos normais com analogias da vida real.",
+                guide_organizadora_h: "IA Organizadora",
+                guide_organizadora_p: "Organiza as ideias-chave em esquemas e ajuda a planejar as tarefas e projetos de forma ordenada.",
+                guide_entrenadora_h: "IA Treinadora",
+                guide_entrenadora_p: "Propõe exercícios práticos sobre o assunto e incentiva fortemente o estudante a continuar estudando.",
+                guide_companera_h: "IA Companheira",
+                guide_companera_p: "Explica brevemente, faz perguntas curtas de revisão e ajuda a revisar antes de provas ou avaliações.",
+
+                // Premium Modal
+                premium_modal_title: "Acesso Premium Ilimitado! 💎",
+                premium_modal_subtitle: "Desbloqueie todo o seu potencial com Tutor IA Pro",
+                premium_feat_1: "⚡ Respostas IA instantâneas ilimitadas",
+                premium_feat_2: "🎤 Interação por voz de alta eficiência",
+                premium_feat_3: "📈 Relatórios mensais de desempenho",
+                premium_feat_4: "🎒 Atividades escolares para download",
+                premium_feat_5: "🏆 Medalhas, conquistas e desafios diários",
+                premium_price_period: "/mês",
+                premium_buy_btn: "Começar Assinatura Premium 🚀",
+                premium_footer_note: "Isto é uma simulação interativa! Nenhuma cobrança real será feita."
+            },
+            qu: {
+                login_title: "Tutor IA",
+                login_subtitle: "Inteligencia Artificial nisqawan yachay wasiyki",
+                login_email_lbl: "Correo electrónico",
+                login_email_placeholder: "ejemplo@estudiante.edu",
+                login_password_lbl: "Llave rimay",
+                login_password_placeholder: "••••••••",
+                login_btn: "Yaykuy Webman",
+                login_footer: "Yachaq tukunki allillamanta yachachiqkunawan",
+                header_choose_course: "Yachayta akllay",
+                dashboard_welcome: "Allillanchu kutimusqaykiman! 👋",
+                dashboard_desc: "Akllay ima yachaytam yachakunki kunan p'unchaypi. Sapanka yachaymi kapun huk IA yachachiq.",
+                sidebar_title: "IA Ñankuna",
+                chat_input_placeholder: "Qillqay tapukuyniykita kaypi...",
+                settings_title: "Allichaykuna ⚙️",
+                settings_color_title: "Llimp'ita allchay 🎨",
+                settings_color_desc: "Akllay huk llimp'ita utaq kikiyki akllay munay llimp'iykita.",
+                settings_color_lbl: "Kikin llimp'i:",
+                settings_lang_title: "Simi 🌐",
+                settings_memory_title: "Yuyay chat 💾",
+                settings_memory_lbl: "Qallariy rimayta yuyay",
+                settings_memory_btn: "🗑️ Pichay rimayta",
+                settings_voice_title: "Kunkawan (Audio) 🔊",
+                settings_voice_lbl: "Kutichiykunata kunkawan rimay",
+                settings_gemini_title: "Gemini API chaskiy 🔑",
+                settings_gemini_desc: "Gemini allin llaveta churay Googlepa chiqap kutichiyninkunapaq. Ch'usaq kaqtinqa simuladorwan llamk'anka.",
+                settings_sub_title: "Suscripción 💎",
+                settings_sub_btn: "Tutor IA Premiumta tariy",
+                settings_account_title: "Yaykusqa yachaq 👤",
+                settings_logout_btn: "Lluqsiy",
+                settings_guide_title: "IA Botonkuna yachay 📖",
+
+                // Mode titles
+                mode_interna: "IA Linterna",
+                mode_brujula: "IA Pusana",
+                mode_pista: "IA Yanapay",
+                mode_detective: "IA Watuchiq",
+                mode_traductora: "IA Tikraq",
+                mode_organizadora: "IA Allichiq",
+                mode_entrenadora: "IA Yachachiq",
+                mode_companera: "IA Masi",
+
+                mode_interna_title: "IA Linterna 💡",
+                mode_interna_tooltip: "Sasa yachaykunata q'illu llimp'iwan achkiynin aswan yachanapaq.",
+                mode_brujula_title: "IA Pusana 🧭",
+                mode_brujula_tooltip: "Yepay ruraykunapaq ñankunata qawachin, manam kutichiytachu qun.",
+                mode_pista_title: "IA Yanapay 🧩",
+                mode_pista_tooltip: "Yanapaykunata qun sasachakuypi sayasqa kanki chayqa.",
+                mode_detective_title: "IA Watuchiq 🕵️‍♂️",
+                mode_detective_tooltip: "Tapukunki kikiypas allichayta tarinaykipaq.",
+                mode_traductora_title: "IA Tikraq 🗣️",
+                mode_traductora_tooltip: "Sasa yachaykunata huch'uy simiwan ch'uya rimachin.",
+                mode_organizadora_title: "IA Allichiq 🗂️",
+                mode_organizadora_tooltip: "Rurayniykikunata allichan, proyectotapas yanapan planchayta.",
+                mode_entrenadora_title: "IA Yachachiq 🏋️‍♂️",
+                mode_entrenadora_tooltip: "Yepaykunata ruranapaq sasachakunata qun kallpanchasunkipas.",
+                mode_companera_title: "IA Masi 📚",
+                mode_companera_tooltip: "Yachachin, tapukun examen ñawpaq allin repasanapaq.",
+
+                // Button Guides
+                guide_interna_h: "IA Linterna",
+                guide_interna_p: "Q'illu llimpiwan sasa yachaykunata qawachisunki aswan allinta intendinaykipaq.",
+                guide_brujula_h: "IA Pusana",
+                guide_brujula_p: "Yupay allchanapaq ñanta qawachisunki, kutichiytaqa manam qunkuchu.",
+                guide_pista_h: "IA Yanapay",
+                guide_pista_p: "Huch'uy yanapaykunatam qun sayasqa utaq sasachakuypi kanki chayqa.",
+                guide_detective_h: "IA Watuchiq",
+                guide_detective_p: "Sasachakuymanta tapukuykunata qusunki kikillayki allichasqaykita tarinaykipaq.",
+                guide_traductora_h: "IA Tikraq",
+                guide_traductora_p: "Sasa rimaykunata ch'uya facil rimayman tikran tumpalla analogiakunawan.",
+                guide_organizadora_h: "IA Allichiq",
+                guide_organizadora_p: "Yuyayniykikunata churan yachay punchaykunatapas ruranman plan hinata.",
+                guide_entrenadora_h: "IA Yachachiq",
+                guide_entrenadora_p: "Yepay yachay ruraykunawan sasachasunki allin nispataq kallpanchasunki.",
+                guide_companera_h: "IA Masi",
+                guide_companera_p: "Yachaq masiyki hina examentaq yachaykunatapas kuska yachankichik."
+            }
+        };
+
+        // Educational Database with real educational answers in all 5 languages
+        const EDUCATIONAL_DATABASE = {
+            es: {
+                fotosintesis: {
+                    summary: "La fotosíntesis es el proceso químico mediante el cual las plantas, algas y algunas bacterias absorben agua y sales minerales de la tierra y dióxido de carbono del aire, y utilizando la energía de la luz solar capturada por la clorofila, producen glucosa (su alimento) y liberan oxígeno al aire limpio.",
+                    analogy: "Imagina que las hojas de las plantas son pequeñas cocinas solares. Usan la luz del sol como el fuego de la cocina, el agua del suelo y el aire como ingredientes, y cocinan azúcar para alimentarse, regalándonos oxígeno para respirar.",
+                    clue: "Es el proceso mediante el cual las plantas producen su propio alimento usando luz solar y agua.",
+                    questions: ["¿Qué elemento absorben las plantas del suelo para realizar la fotosíntesis?", "¿Qué gas vital expulsan las plantas al aire durante este proceso?", "¿Cuál es el pigmento verde que atrapa la luz del sol?"],
+                    exercise: "Prueba este ejercicio: Haz una lista de los 4 elementos que necesita una planta para realizar la fotosíntesis. ¡Escríbela!",
+                    exam_prep: "Repaso del examen: Recuerda que la fotosíntesis ocurre en los cloroplastos de las células vegetales y produce Glucosa y Oxígeno. ¿Quedó claro?"
+                },
+                gravedad: {
+                    summary: "La gravedad es la fuerza invisible de atracción que existe entre todos los objetos con masa. Es la fuerza física que nos mantiene con los pies pegados a la Tierra y hace que la Luna gire alrededor de la Tierra, y la Tierra alrededor del Sol.",
+                    analogy: "Piensa en la gravedad como un imán invisible gigante en el centro de nuestro planeta que jala constantemente todo hacia abajo.",
+                    clue: "Es la fuerza responsable de que todo lo que sube termine cayendo al suelo.",
+                    questions: ["¿Por qué los astronautas flotan en el espacio?", "¿Qué objeto cae más rápido en el vacío, una pluma o un martillo?", "¿Quién formuló la famosa ley de la gravedad?"],
+                    exercise: "Intenta resolver: Si la gravedad de la Luna es 6 veces menor que la de la Tierra, ¿pesará más o menos un astronauta en la Luna?",
+                    exam_prep: "Resumen para el examen: A mayor masa del cuerpo celeste, mayor es su gravedad. Por eso el Sol atrae a todos los planetas. ¿Tienes alguna pregunta sobre esto?"
+                },
+                celula: {
+                    summary: "La célula es la unidad de vida más pequeña que compone a todos los organismos vivos. Se divide en eucariota (con núcleo definido como las células animales y vegetales) y procariota (sin núcleo definido como las bacterias).",
+                    analogy: "Una célula es como una fábrica diminuta donde cada parte (los orgánulos) tiene un puesto de trabajo específico para mantener el funcionamiento general.",
+                    clue: "Es el bloque de construcción microscópico de todo ser vivo.",
+                    questions: ["¿Qué parte de la célula almacena el material genético (ADN)?", "¿Cuál es la función de la membrana celular?", "¿En qué orgánulo se produce la energía celular?"],
+                    exercise: "Pregunta rápida: ¿Qué diferencia principal existe entre una célula animal y una vegetal? ¡Menciona una!",
+                    exam_prep: "Resumen para examen: Las células vegetales tienen pared celular y cloroplastos; las animales no. Ambas tienen núcleo y citoplasma."
+                },
+                valores: {
+                    summary: "Los valores son los principios, virtudes o cualidades que caracterizan a una persona y la guían a actuar de una manera determinada porque considera que es lo correcto. Ejemplos son la honestidad, el respeto y la solidaridad.",
+                    analogy: "Los valores son como el GPS de tu conducta; te indican qué camino tomar en tus decisiones diarias para convivir en paz con los demás.",
+                    clue: "Son las reglas éticas internas que nos guían a hacer el bien.",
+                    questions: ["¿Por qué es importante el respeto mutuo en una sociedad?", "¿Qué valor aplicas cuando compartes tus pertenencias con alguien necesitado?", "¿Cómo se relacionan los valores con tus derechos?"],
+                    exercise: "Práctica: Describe una situación cotidiana donde apliques el valor de la empatía con un compañero de clase.",
+                    exam_prep: "Repaso de examen: Los valores éticos fundamentan las leyes y los derechos humanos para permitir una convivencia pacífica y democrática."
+                },
+                sujeto: {
+                    summary: "En una oración, el sujeto es la persona, animal o cosa que realiza la acción del verbo o de quien se dice algo, mientras que el predicado es todo lo que se dice o se predica sobre ese sujeto, incluyendo el verbo.",
+                    analogy: "El sujeto es el actor principal de una película y el predicado es toda la escena o acción que realiza en ella.",
+                    clue: "Para encontrar el sujeto, pregúntale al verbo: '¿Quién?' o '¿Quiénes?' realizan la acción.",
+                    questions: ["En la oración 'El perro corre en el parque', ¿quién es el sujeto?", "¿Cuál es el núcleo del predicado?", "¿Puede una oración no tener un sujeto explícito?"],
+                    exercise: "Ejercicio práctico: Identifica el sujeto y el predicado en la siguiente oración: 'Los estudiantes de Tutor IA ganaron el concurso escolar'.",
+                    exam_prep: "Para el examen: El núcleo del sujeto es el sustantivo o pronombre, y el núcleo del predicado siempre es el verbo conjugado."
+                },
+                nutricion: {
+                    summary: "La nutrición es el proceso biológico mediante el cual los seres vivos absorben y transforman los nutrientes de los alimentos necesarios para obtener energía, crecer, reparar tejidos y mantener las funciones vitales del organismo.",
+                    analogy: "El cuerpo es como un auto de carreras y los nutrientes de la comida son el combustible de alta calidad que le permite correr sin averiarse.",
+                    clue: "Se encarga de procesar los alimentos para darle energía al cuerpo.",
+                    questions: ["¿Cuál es la diferencia entre alimentación y nutrición?", "¿Qué función cumplen los carbohidratos en el cuerpo?", "¿Por qué es importante beber suficiente agua?"],
+                    exercise: "Reto: Diseña un menú de desayuno saludable combinando proteínas, carbohidratos complejos y vitaminas. ¡Escríbelo!",
+                    exam_prep: "Repaso: Recuerda los tres grandes grupos de macronutrientes: Proteínas (constructores), Carbohidratos y Grasas (energía), y Micronutrientes (vitaminas y minerales)."
+                },
+                colores: {
+                    summary: "Los colores primarios son aquellos colores puros que no se pueden obtener mediante la mezcla de ningún otro color. En la teoría del arte (pigmento) son el rojo, el amarillo y el azul. Al mezclarlos entre sí se obtienen los colores secundarios.",
+                    analogy: "Los colores primarios son como las letras del abecedario en el arte; son los elementos originales con los que puedes escribir todas las palabras de colores del mundo.",
+                    clue: "Son los tres colores básicos originales: rojo, amarillo y azul.",
+                    questions: ["¿Qué color secundario obtienes al mezclar azul con amarillo?", "¿Cuáles son los colores primarios en la luz (teoría RGB)?", "¿Qué es un color complementario?"],
+                    exercise: "Práctica: Si quisieras pintar un atardecer cálido, ¿qué colores primarios mezclarías y en qué proporciones?",
+                    exam_prep: "Examen: Primarios = Rojo, Amarillo, Azul. Secundarios (mezcla de dos primarios) = Verde, Naranja, Violeta. Terciarios = Mezcla de un primario y un secundario."
+                }
+            },
+            en: {
+                fotosintesis: {
+                    summary: "Photosynthesis is the chemical process by which plants, algae, and some bacteria absorb water from the soil and carbon dioxide from the air. Using sunlight energy captured by chlorophyll, they produce glucose for food and release oxygen into the air.",
+                    analogy: "Imagine that plant leaves are tiny solar kitchens. They use sunlight as the cooking fire, soil water and air as ingredients, and cook sugar for food, giving us clean oxygen to breathe.",
+                    clue: "It is the process where plants make their own food using sunlight and water.",
+                    questions: ["What do plants absorb from the soil to carry out photosynthesis?", "What vital gas do plants release into the air during this process?", "What green pigment traps sunlight?"],
+                    exercise: "Try this exercise: List the 4 elements a plant needs to perform photosynthesis.",
+                    exam_prep: "Exam prep: Remember photosynthesis happens in the chloroplasts of plant cells, producing Glucose and Oxygen."
+                },
+                gravedad: {
+                    summary: "Gravity is the invisible force of attraction that exists between all objects with mass. It is the force that keeps our feet on the ground and causes the Earth to orbit the Sun.",
+                    analogy: "Think of gravity as a giant invisible magnet at the center of the planet pulling everything downward.",
+                    clue: "It is the force responsible for making everything that goes up fall back to the ground.",
+                    questions: ["Why do astronauts float in space?", "Which object falls faster in a vacuum, a feather or a hammer?", "Who formulated the law of gravity?"],
+                    exercise: "Solve this: If gravity on the Moon is 6 times weaker than Earth's, will an astronaut weigh more or less on the Moon?",
+                    exam_prep: "Exam summary: The larger the mass of a celestial body, the stronger its gravity. That is why the Sun attracts all planets."
+                }
+            }
+        };
+
+        // Fallback for other languages to prevent empty screens
+        EDUCATIONAL_DATABASE.fr = EDUCATIONAL_DATABASE.en;
+        EDUCATIONAL_DATABASE.pt = EDUCATIONAL_DATABASE.es;
+        EDUCATIONAL_DATABASE.qu = EDUCATIONAL_DATABASE.es;
+
+        // Global App State
+        let state = {
+            currentUserEmail: "",
+            currentView: "login", 
+            currentSubView: "dashboard", 
+            currentCourseId: null,
+            currentAIMode: "interna",
+            chatHistories: {}, 
+            config: {
+                theme: "pink",
+                customColor: "#ff2e93",
+                language: "es",
+                memoryEnabled: true,
+                voiceEnabled: false,
+                geminiApiKey: ""
+            }
+        };
+
+        // 2. DOM ELEMENTS
+        const dom = {
+            loginScreen: document.getElementById("login-screen"),
+            mainApp: document.getElementById("main-app"),
+            loginForm: document.getElementById("login-form"),
+            loginEmail: document.getElementById("login-email"),
+            loginPassword: document.getElementById("login-password"),
+            btnBackDashboard: document.getElementById("btn-back-dashboard"),
+            currentViewTitle: document.getElementById("current-view-title"),
+            userEmailDisplay: document.getElementById("user-email-display"),
+            btnToggleSettings: document.getElementById("btn-toggle-settings"),
+            btnCloseSettings: document.getElementById("btn-close-settings"),
+            settingsDrawer: document.getElementById("settings-drawer"),
+            drawerOverlay: document.getElementById("drawer-overlay"),
+            dashboardView: document.getElementById("dashboard-view"),
+            chatView: document.getElementById("chat-view"),
+            coursesContainer: document.getElementById("courses-container"),
+            chatMessagesContainer: document.getElementById("chat-messages-container"),
+            chatInputForm: document.getElementById("chat-input-form"),
+            chatInputText: document.getElementById("chat-input-text"),
+            chatTutorAvatar: document.getElementById("chat-tutor-avatar"),
+            chatTutorName: document.getElementById("chat-tutor-name"),
+            chatTutorDesc: document.getElementById("chat-tutor-desc"),
+            activeModeDisplay: document.getElementById("active-mode-display"),
+            activeModeName: document.getElementById("active-mode-name"),
+            
+            // Settings Elements
+            themeDots: document.querySelectorAll(".theme-dot"),
+            colorPickerInput: document.getElementById("color-picker-input"),
+            settingsLanguage: document.getElementById("settings-language"),
+            settingsMemoryToggle: document.getElementById("settings-memory-toggle"),
+            settingsVoiceToggle: document.getElementById("settings-voice-toggle"),
+            geminiApiKey: document.getElementById("gemini-api-key"),
+            apiKeyStatus: document.getElementById("api-key-status"),
+            settingsUserEmail: document.getElementById("settings-user-email"),
+            btnClearChat: document.getElementById("btn-clear-chat"),
+            btnFakeSubscription: document.getElementById("btn-fake-subscription"),
+            btnLogout: document.getElementById("btn-logout"),
+
+            // Premium Modal Elements
+            premiumModal: document.getElementById("premium-modal"),
+            btnClosePremium: document.getElementById("btn-close-premium"),
+            btnBuyPremium: document.getElementById("btn-buy-premium")
+        };
+
+        // 3. INITIALIZATION
+        document.addEventListener("DOMContentLoaded", () => {
+            loadSettingsFromStorage();
+            translateUI(); 
+            setupEventListeners();
+            applyTheme(state.config.theme, state.config.customColor);
+        });
+
+        // Get Course Info based on current selected language
+        function getTranslatedCourse(courseId, lang = state.config.language) {
+            const tr = COURSE_TRANSLATIONS[lang] || COURSE_TRANSLATIONS.es;
+            const base = COURSES.find(c => c.id === courseId);
+            return {
+                id: courseId,
+                emoji: base.emoji,
+                color: base.color,
+                name: tr[courseId].name,
+                subject: tr[courseId].subject,
+                tutorName: tr[courseId].tutorName,
+                tutorDesc: tr[courseId].desc,
+                welcome: WELCOME_MESSAGES[lang][courseId] || WELCOME_MESSAGES.es[courseId]
+            };
+        }
+
+        // Translate the whole user interface
+        function translateUI() {
+            const lang = state.config.language;
+            const dict = LOCALIZATIONS[lang] || LOCALIZATIONS.es;
+            
+            // Translate all elements with data-i18n
+            document.querySelectorAll("[data-i18n]").forEach(el => {
+                const key = el.getAttribute("data-i18n");
+                if (dict[key]) {
+                    el.innerHTML = dict[key];
+                }
+            });
+            
+            // Translate placeholders
+            document.querySelectorAll("[data-i18n-placeholder]").forEach(el => {
+                const key = el.getAttribute("data-i18n-placeholder");
+                if (dict[key]) {
+                    el.setAttribute("placeholder", dict[key]);
+                }
+            });
+
+            // Re-render dashboard courses grid
+            renderCoursesGrid();
+            
+            // Update current active course info in chat if loaded
+            if (state.currentCourseId) {
+                const trCourse = getTranslatedCourse(state.currentCourseId, lang);
+                dom.chatTutorName.textContent = trCourse.tutorName;
+                dom.chatTutorDesc.textContent = trCourse.tutorDesc;
+                dom.currentViewTitle.textContent = `${trCourse.name} (${trCourse.subject})`;
+                
+                const modeNameKey = `mode_${state.currentAIMode}`;
+                dom.activeModeName.textContent = dict[modeNameKey] || AI_MODES[state.currentAIMode].name;
+            } else {
+                dom.currentViewTitle.textContent = dict.header_choose_course;
+            }
+        }
+
+        // Load settings
+        function loadSettingsFromStorage() {
+            const savedConfig = localStorage.getItem("tutoria_config");
+            if (savedConfig) {
+                try {
+                    state.config = { ...state.config, ...JSON.parse(savedConfig) };
+                } catch (e) {
+                    console.error("Error loading config:", e);
+                }
+            }
+            
+            dom.settingsLanguage.value = state.config.language;
+            dom.settingsMemoryToggle.checked = state.config.memoryEnabled;
+            dom.settingsVoiceToggle.checked = state.config.voiceEnabled;
+            dom.geminiApiKey.value = state.config.geminiApiKey;
+            dom.colorPickerInput.value = state.config.customColor;
+            
+            updateApiStatusDisplay();
+            
+            if (state.config.memoryEnabled) {
+                const savedChats = localStorage.getItem("tutoria_chats");
+                if (savedChats) {
+                    try {
+                        state.chatHistories = JSON.parse(savedChats);
+                    } catch (e) {
+                        console.error("Error loading chats:", e);
+                    }
+                }
+            }
+        }
+
+        // Save settings
+        function saveSettingsToStorage() {
+            localStorage.setItem("tutoria_config", JSON.stringify(state.config));
+        }
+
+        // Save chats
+        function saveChatsToStorage() {
+            if (state.config.memoryEnabled) {
+                localStorage.setItem("tutoria_chats", JSON.stringify(state.chatHistories));
+            }
+        }
+
+        // 4. RENDERING COURSES
+        function renderCoursesGrid() {
+            dom.coursesContainer.innerHTML = "";
+            COURSES.forEach(courseBase => {
+                const course = getTranslatedCourse(courseBase.id);
+                const card = document.createElement("div");
+                card.className = "course-card glass";
+                card.setAttribute("data-course-id", course.id);
+                
+                const buttonText = state.config.language === "es" ? "Entrar al aula virtual" :
+                                   state.config.language === "en" ? "Enter virtual classroom" :
+                                   state.config.language === "fr" ? "Entrer dans la classe" :
+                                   state.config.language === "pt" ? "Entrar na sala de aula" :
+                                   "Yachay wasiman yaykuy";
+
+                card.innerHTML = `
+                    <div class="course-icon-bg" style="color: ${course.color}">${course.emoji}</div>
+                    <div class="course-info">
+                        <div class="course-subject-lbl">${course.subject}</div>
+                        <h3>${course.name}</h3>
+                        <p>${course.tutorDesc}</p>
+                    </div>
+                    <div class="course-action" style="color: ${course.color}">
+                        <span>${buttonText}</span>
+                        <span>➔</span>
+                    </div>
+                `;
+                
+                card.addEventListener("click", () => {
+                    enterCourse(course.id);
+                });
+                
+                dom.coursesContainer.appendChild(card);
+            });
+        }
+
+        // 5. THEME & CUSTOM COLOR CUSTOMIZER
+        function applyTheme(themeName, customHex = null) {
+            state.config.theme = themeName;
+            document.body.removeAttribute("data-theme-style");
+            
+            dom.themeDots.forEach(dot => {
+                dot.classList.remove("active");
+                if (dot.getAttribute("data-theme") === themeName) {
+                    dot.classList.add("active");
+                }
+            });
+
+            if (themeName === "custom" || customHex) {
+                const primary = customHex || state.config.customColor;
+                state.config.customColor = primary;
+                
+                const hoverColor = adjustColorBrightness(primary, -15);
+                const glowColor = hexToRgba(primary, 0.3);
+                const lightBg = hexToRgba(primary, 0.1);
+                
+                document.documentElement.style.setProperty("--primary-color", primary);
+                document.documentElement.style.setProperty("--primary-hover", hoverColor);
+                document.documentElement.style.setProperty("--primary-glow", glowColor);
+                document.documentElement.style.setProperty("--primary-light", lightBg);
+                document.documentElement.style.setProperty("--bg-gradient-start", adjustColorBrightness(primary, 85));
+                document.documentElement.style.setProperty("--bg-gradient-end", adjustColorBrightness(primary, 75));
+                
+                dom.colorPickerInput.value = primary;
+            } else {
+                document.body.setAttribute("data-theme-style", themeName);
+                document.documentElement.style.removeProperty("--primary-color");
+                document.documentElement.style.removeProperty("--primary-hover");
+                document.documentElement.style.removeProperty("--primary-glow");
+                document.documentElement.style.removeProperty("--primary-light");
+                document.documentElement.style.removeProperty("--bg-gradient-start");
+                document.documentElement.style.removeProperty("--bg-gradient-end");
+            }
+            
+            saveSettingsToStorage();
+        }
+
+        // Adjust hex color brightness
+        function adjustColorBrightness(hex, percent) {
+            let R = parseInt(hex.substring(1, 3), 16);
+            let G = parseInt(hex.substring(3, 5), 16);
+            let B = parseInt(hex.substring(5, 7), 16);
+
+            R = parseInt(R * (100 + percent) / 100);
+            G = parseInt(G * (100 + percent) / 100);
+            B = parseInt(B * (100 + percent) / 100);
+
+            R = (R < 255) ? R : 255;
+            G = (G < 255) ? G : 255;
+            B = (B < 255) ? B : 255;
+
+            R = (R > 0) ? R : 0;
+            G = (G > 0) ? G : 0;
+            B = (B > 0) ? B : 0;
+
+            const rHex = R.toString(16).padStart(2, '0');
+            const gHex = G.toString(16).padStart(2, '0');
+            const bHex = B.toString(16).padStart(2, '0');
+
+            return `#${rHex}${gHex}${bHex}`;
+        }
+
+        // Hex to RGBA
+        function hexToRgba(hex, alpha) {
+            const r = parseInt(hex.slice(1, 3), 16);
+            const g = parseInt(hex.slice(3, 5), 16);
+            const b = parseInt(hex.slice(5, 7), 16);
+            return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+        }
+
+        // Update API Display status
+        function updateApiStatusDisplay() {
+            if (state.config.geminiApiKey) {
+                dom.apiKeyStatus.textContent = state.config.language === "es" ? "Modo: Gemini API conectado ⚡" :
+                                               state.config.language === "en" ? "Mode: Gemini API connected ⚡" :
+                                               state.config.language === "fr" ? "Mode: Gemini API connecté ⚡" :
+                                               state.config.language === "pt" ? "Modo: Gemini API conectado ⚡" :
+                                               "Gemini API t'inkisqa kachkan ⚡";
+                dom.apiKeyStatus.style.color = "#00c853";
+            } else {
+                dom.apiKeyStatus.textContent = state.config.language === "es" ? "Modo: Simulador local activado 🤖" :
+                                               state.config.language === "en" ? "Mode: Local simulator active 🤖" :
+                                               state.config.language === "fr" ? "Mode: Simulateur local actif 🤖" :
+                                               state.config.language === "pt" ? "Modo: Simulador local ativo 🤖" :
+                                               "Simulador local llamk'achkan 🤖";
+                dom.apiKeyStatus.style.color = "var(--text-muted)";
+            }
+        }
+
+        // Navigation Login
+        function handleLogin(email) {
+            state.currentUserEmail = email;
+            dom.userEmailDisplay.textContent = email;
+            dom.settingsUserEmail.textContent = email;
+            
+            dom.loginScreen.classList.remove("active");
+            dom.mainApp.classList.add("active");
+            state.currentView = "app";
+            showSubView("dashboard");
+        }
+
+        function showSubView(subViewName) {
+            state.currentSubView = subViewName;
+            const dict = LOCALIZATIONS[state.config.language] || LOCALIZATIONS.es;
+            
+            if (subViewName === "dashboard") {
+                dom.dashboardView.classList.add("active");
+                dom.chatView.classList.remove("active");
+                dom.btnBackDashboard.classList.add("hidden");
+                dom.currentViewTitle.textContent = dict.header_choose_course;
+                state.currentCourseId = null;
+            } else if (subViewName === "chat") {
+                dom.dashboardView.classList.remove("active");
+                dom.chatView.classList.add("active");
+                dom.btnBackDashboard.classList.remove("hidden");
+                
+                const course = getTranslatedCourse(state.currentCourseId);
+                dom.currentViewTitle.textContent = `${course.name} (${course.subject})`;
+            }
+        }
+
+        function enterCourse(courseId) {
+            state.currentCourseId = courseId;
+            const course = getTranslatedCourse(courseId);
+            
+            // Set tutor profile info
+            dom.chatTutorAvatar.textContent = course.emoji;
+            dom.chatTutorName.textContent = course.tutorName;
+            dom.chatTutorDesc.textContent = course.tutorDesc;
+            
+            if (!state.chatHistories[courseId] || state.chatHistories[courseId].length === 0) {
+                state.chatHistories[courseId] = [
+                    {
+                        sender: "tutor",
+                        text: course.welcome,
+                        time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                        mode: "interna"
+                    }
+                ];
+                saveChatsToStorage();
+            }
+            
+            switchAIMode("interna");
+            renderChatMessages();
+            showSubView("chat");
+            scrollChatToBottom();
+        }
+
+        function switchAIMode(modeId) {
+            state.currentAIMode = modeId;
+            const mode = AI_MODES[modeId];
+            const dict = LOCALIZATIONS[state.config.language] || LOCALIZATIONS.es;
+            
+            // Highlight sidebar helper button
+            document.querySelectorAll(".helper-btn").forEach(btn => {
+                btn.classList.remove("active");
+                if (btn.getAttribute("data-mode") === modeId) {
+                    btn.classList.add("active");
+                }
+            });
+            
+            // Update Badge in header
+            dom.activeModeDisplay.style.setProperty("--primary-color", mode.color);
+            dom.activeModeDisplay.style.setProperty("--primary-light", hexToRgba(mode.color, 0.15));
+            dom.activeModeDisplay.querySelector(".mode-badge-emoji").textContent = mode.emoji;
+            
+            const modeNameKey = `mode_${modeId}`;
+            dom.activeModeName.textContent = dict[modeNameKey] || mode.name;
+        }
+
+        // CHAT RENDERING
+        function renderChatMessages() {
+            dom.chatMessagesContainer.innerHTML = "";
+            const messages = state.chatHistories[state.currentCourseId] || [];
+            
+            messages.forEach(msg => {
+                appendMessageElement(msg.sender, msg.text, msg.time);
+            });
+        }
+
+        function appendMessageElement(sender, text, time) {
+            const wrapper = document.createElement("div");
+            wrapper.className = `message-wrapper ${sender}`;
+            
+            const avatarEmoji = sender === "student" ? "👤" : (COURSES.find(c => c.id === state.currentCourseId)?.emoji || "🤖");
+            
+            let formattedText = text.replace(/\n/g, "<br>");
+            
+            wrapper.innerHTML = `
+                <div class="message-avatar">${avatarEmoji}</div>
+                <div class="message-bubble">
+                    <div class="message-content">${formattedText}</div>
+                    <span class="message-time">${time}</span>
+                </div>
+            `;
+            
+            dom.chatMessagesContainer.appendChild(wrapper);
+        }
+
+        function showTypingIndicator() {
+            const wrapper = document.createElement("div");
+            wrapper.className = "message-wrapper tutor typing-wrapper";
+            
+            const avatarEmoji = COURSES.find(c => c.id === state.currentCourseId)?.emoji || "🤖";
+            
+            wrapper.innerHTML = `
+                <div class="message-avatar">${avatarEmoji}</div>
+                <div class="message-bubble">
+                    <div class="typing-indicator">
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                        <span class="typing-dot"></span>
+                    </div>
+                </div>
+            `;
+            dom.chatMessagesContainer.appendChild(wrapper);
+            scrollChatToBottom();
+        }
+
+        function removeTypingIndicator() {
+            const typingWrapper = dom.chatMessagesContainer.querySelector(".typing-wrapper");
+            if (typingWrapper) {
+                typingWrapper.remove();
+            }
+        }
+
+        function scrollChatToBottom() {
+            dom.chatMessagesContainer.scrollTop = dom.chatMessagesContainer.scrollHeight;
+        }
+
+        // TEXT-TO-SPEECH
+        function speakResponse(text) {
+            if (!state.config.voiceEnabled) return;
+            
+            window.speechSynthesis.cancel();
+            
+            const cleanText = text.replace(/<\/?[^>]+(>|$)/g, "");
+            const utterance = new SpeechSynthesisUtterance(cleanText);
+            
+            if (state.config.language === "en") utterance.lang = "en-US";
+            else if (state.config.language === "fr") utterance.lang = "fr-FR";
+            else if (state.config.language === "pt") utterance.lang = "pt-BR";
+            else utterance.lang = "es-ES";
+            
+            const voices = window.speechSynthesis.getVoices();
+            const voice = voices.find(v => v.lang.startsWith(utterance.lang) && (v.name.includes("Google") || v.name.includes("Natural")));
+            if (voice) utterance.voice = voice;
+            
+            utterance.rate = 1.0;
+            utterance.pitch = 1.0;
+            
+            window.speechSynthesis.speak(utterance);
+        }
+
+        // SENDS MESSAGE
+        async function sendMessage() {
+            const text = dom.chatInputText.value.trim();
+            if (!text) return;
+            
+            dom.chatInputText.value = "";
+            const timeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            
+            const studentMsg = { sender: "student", text: text, time: timeStr };
+            state.chatHistories[state.currentCourseId].push(studentMsg);
+            appendMessageElement("student", text, timeStr);
+            scrollChatToBottom();
+            saveChatsToStorage();
+            
+            showTypingIndicator();
+            
+            try {
+                let aiResponseText = "";
+                
+                if (state.config.geminiApiKey) {
+                    aiResponseText = await getGeminiResponse(text);
+                } else {
+                    aiResponseText = await getMockAiResponse(text);
+                }
+                
+                removeTypingIndicator();
+                
+                const responseTimeStr = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                const tutorMsg = { sender: "tutor", text: aiResponseText, time: responseTimeStr, mode: state.currentAIMode };
+                state.chatHistories[state.currentCourseId].push(tutorMsg);
+                appendMessageElement("tutor", aiResponseText, responseTimeStr);
+                scrollChatToBottom();
+                saveChatsToStorage();
+                
+                speakResponse(aiResponseText);
+                
+            } catch (e) {
+                console.error("Error processing response:", e);
+                removeTypingIndicator();
+                const dict = LOCALIZATIONS[state.config.language] || LOCALIZATIONS.es;
+                const errMessage = state.config.language === "en" ? "Oops, I had a connection error. Please try again! 💡" :
+                                   state.config.language === "fr" ? "Oups, erreur de connexion. Veuillez réessayer! 💡" :
+                                   state.config.language === "pt" ? "Ops, erro de conexão. Tente de novo! 💡" :
+                                   "Vaya, parece que he tenido un pequeño corte de conexión. ¿Podrías volver a intentarlo? 💡";
+                appendMessageElement("tutor", errMessage, timeStr);
+            }
+        }
+
+        // Gemini API call client-side
+        async function getGeminiResponse(userQuery) {
+            const course = getTranslatedCourse(state.currentCourseId);
+            const mode = AI_MODES[state.currentAIMode];
+            const apiKey = state.config.geminiApiKey;
+            
+            const history = state.chatHistories[state.currentCourseId] || [];
+            const contextHistory = history.slice(-6, -1).map(msg => {
+                return `${msg.sender === 'student' ? 'Estudiante' : 'Tutor'}: ${msg.text}`;
+            }).join("\n");
+
+            const systemPrompt = `
+Eres un tutor escolar inteligente de Inteligencia Artificial para el curso de "${course.subject}" y tu aula se llama "${course.name}". Tu nombre de tutor es "${course.tutorName}".
+Estás interactuando en el idioma: "${state.config.language}".
+
+REGLAS DE APRENDIZAJE CRÍTICAS:
+1. **NUNCA des respuestas directas a ejercicios matemáticos, problemas prácticos, soluciones o tareas escolares** (por ejemplo: si te preguntan "¿cuánto es X + Y?", o resolver una ecuación, NO digas el resultado final. En su lugar, guía conceptualmente al estudiante mediante analogías, dedos, manzanas, o pasos para que descubra la solución por sí mismo).
+2. **SÍ puedes proporcionar información directamente si el estudiante te pide información conceptual, resúmenes o datos fácticos** (por ejemplo, si te pregunta "me das un resumen de la fotosíntesis", responde directamente explicando el tema con claridad de forma educativa. No te niegues a darle la información).
+3. Adapta tu comportamiento al **MODO DE IA ACTIVO** seleccionado:
+   - Modo Activo: **${mode.name}**
+   - Instrucción de Modo: "${mode.instruction}"
+   - Si el modo es "IA Linterna", debes encerrar las palabras difíciles o términos centrales en etiquetas HTML '<mark>palabra</mark>' (ejemplo: "<mark>fotosíntesis</mark>").
+
+CONEXIÓN DE HISTORIAL RECIENTE:
+${contextHistory}
+
+Pregunta actual del estudiante: "${userQuery}"
+
+Por favor, genera tu respuesta amigable y educativa en base a estas instrucciones:
+`;
+
+            const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=${apiKey}`;
+            
+            const response = await fetch(url, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    contents: [{ parts: [{ text: systemPrompt }] }]
+                })
+            });
+            
+            if (!response.ok) {
+                throw new Error("Gemini API Error");
+            }
+            
+            const json = await response.json();
+            let text = json.candidates[0].content.parts[0].text;
+            return text.trim();
+        }
+
+        // Smart Local Response Generator (Fully Dynamic based on specific queries & buttons)
+        function getMockAiResponse(userQuery) {
+            return new Promise((resolve) => {
+                setTimeout(() => {
+                    const query = userQuery.toLowerCase().trim();
+                    const courseId = state.currentCourseId;
+                    const mode = state.currentAIMode;
+                    const lang = state.config.language;
+                    
+                    const mathRegex = /(\d+)\s*([\+\-\*\/]|mas|más|plus|menos|minus|por|multiplicado\s*por|times|dividido\s*entre|divide|sobre|over)\s*(\d+)/;
+                    const isMathMatch = query.match(mathRegex);
+                    
+                    const isPhotosynthesis = query.includes("fotosintesis") || query.includes("fotosíntesis") || 
+                                             query.includes("photosynthesis") || query.includes("photosynthese") || 
+                                             query.includes("fotossintese") || query.includes("fotossíntese");
+
+                    const isGravity = query.includes("gravedad") || query.includes("gravity") || query.includes("gravite");
+                    const isCell = query.includes("celula") || query.includes("cell") || query.includes("cellule");
+                    const isValues = query.includes("valores") || query.includes("values") || query.includes("valeur") || query.includes("respeto") || query.includes("honestidad");
+                    const isSubject = query.includes("sujeto") || query.includes("predicado") || query.includes("oracion") || query.includes("grammar") || query.includes("sentence");
+                    const isNutrition = query.includes("nutricion") || query.includes("nutrition") || query.includes("alimento") || query.includes("salud");
+                    const isColors = query.includes("colores") || query.includes("colors") || query.includes("pintura") || query.includes("arte");
+
+                    // 1. Math Calculation Exercises (Guarantees no answers but step guides)
+                    if (isMathMatch) {
+                        const num1 = isMathMatch[1];
+                        const operatorToken = isMathMatch[2];
+                        const num2 = isMathMatch[3];
+                        
+                        let opText = "+";
+                        if (operatorToken.includes("-") || operatorToken.includes("menos") || operatorToken.includes("minus")) opText = "-";
+                        if (operatorToken.includes("*") || operatorToken.includes("por") || operatorToken.includes("times")) opText = "×";
+                        if (operatorToken.includes("/") || operatorToken.includes("divide") || operatorToken.includes("sobre")) opText = "÷";
+
+                        const templates = MATH_TEMPLATES[lang] || MATH_TEMPLATES.es;
+                        const responseGenerator = templates[mode] || templates.interna;
+                        resolve(responseGenerator(num1, num2, opText));
+                        
+                    // 2. Conceptual Information Search Queries (Returns direct educational summaries formatted by AI mode)
+                    } else {
+                        let doc = null;
+                        const db = EDUCATIONAL_DATABASE[lang] || EDUCATIONAL_DATABASE.es;
+
+                        if (isPhotosynthesis) doc = db.fotosintesis;
+                        else if (isGravity) doc = db.gravedad;
+                        else if (isCell) doc = db.celula;
+                        else if (isValues) doc = db.valores;
+                        else if (isSubject) doc = db.sujeto;
+                        else if (isNutrition) doc = db.nutricion;
+                        else if (isColors) doc = db.colores;
+
+                        if (doc) {
+                            resolve(formatResponseByMode(doc, mode, lang));
+                        } else {
+                            // General fallback if query is completely unknown
+                            const extractedWords = query.replace(/[^\w\s]/g, "")
+                                                         .split(/\s+/)
+                                                         .filter(w => w.length > 4)
+                                                         .slice(0, 3)
+                                                         .join(" ");
+                            const topic = extractedWords || query || "...";
+                            const course = getTranslatedCourse(courseId);
+                            resolve(getGeneralPromptResponse(topic, course.subject, mode, lang));
+                        }
+                    }
+                }, 1200);
+            });
+        }
+
+        // Formats educational content dynamically based on the active button/mode
+        function formatResponseByMode(doc, mode, lang) {
+            const spanishHighlights = ["fotosíntesis", "plantas", "clorofila", "oxígeno", "gravedad", "fuerza", "atracción", "masa", "célula", "núcleo", "valores", "respeto", "sujeto", "predicado", "oración", "nutrición", "carbohidratos", "colores", "azul", "rojo", "amarillo"];
+            const englishHighlights = ["photosynthesis", "plants", "chlorophyll", "oxygen", "gravity", "force", "attraction", "mass", "cell", "nucleus"];
+
+            const isSpanish = (lang === "es" || lang === "pt" || lang === "qu");
+            const highlightTerms = isSpanish ? spanishHighlights : englishHighlights;
+
+            // Mode 1: IA Linterna (Ilumina las partes difíciles subrayándolas en amarillo)
+            if (mode === "interna") {
+                let text = doc.summary;
+                // Highlight words from the database
+                highlightTerms.forEach(term => {
+                    const regex = new RegExp(`\\b(${term}s?)\\b`, "gi");
+                    text = text.replace(regex, "<mark>$1</mark>");
+                });
+                return text;
+            }
+
+            // Mode 2: IA Brújula (Indica qué pasos seguir sin dar la respuesta directamente)
+            if (mode === "brujula") {
+                if (lang === "es") {
+                    return `Aquí tienes el camino de pasos que debes dar para resolver tu duda sobre este tema:\n1. Analiza el concepto clave central:\n   "${doc.clue}"\n2. Revisa de qué elementos se compone y cómo interactúan en su entorno.\n3. Intenta formular una conclusión general con tus propias palabras.\n¿Cuál de estos pasos te gustaría explorar primero para avanzar?`;
+                } else if (lang === "fr") {
+                    return `Voici le chemin à suivre pour résoudre votre question sur ce sujet:\n1. Analysez le concept clé central:\n   "${doc.clue || ''}"\n2. Examinez comment ces éléments interagissent ensemble.\n3. Essayez de formuler votre propre conclusion.\nPar quelle étape voulez-vous commencer?`;
+                } else if (lang === "pt") {
+                    return `Aqui está o caminho que você deve seguir para sanar sua dúvida:\n1. Analise o conceito central:\n   "${doc.clue || ''}"\n2. Observe as partes que o compõem e suas conexões.\n3. Tente explicar em voz alta o que você compreendeu.\nQual etapa quer debater primeiro?`;
+                } else if (lang === "qu") {
+                    return `Kay ñankunatam qatipanayki allchanapaq:\n1. Allinta qawariy kay yachayta:\n   "${doc.clue || ''}"\n2. Imaynatam elementokuna yanapanakunku chayta qaway.\n3. Kikiyki yuyayniykiwan allchay.\n¿Mayqanta ruranki qallarinapaq?`;
+                } else {
+                    return `Here is the roadmap of steps you should take to resolve your doubt on this topic:\n1. Understand the core clue concept:\n   "${doc.clue || ''}"\n2. Analyze the main components and how they interact.\n3. Formulate your own conclusion.\nWhich step would you like to explore first?`;
+                }
+            }
+
+            // Mode 3: IA Pista (Solo da pequeñas pistas cuando alguien se queda atascado)
+            if (mode === "pista") {
+                if (lang === "es") {
+                    return `💡 **Pista estratégica:** Te sugiero recordar que: "${doc.clue}". Esto te dará la clave principal de lo que estás buscando. ¡Analízalo bien!`;
+                } else if (lang === "fr") {
+                    return `💡 **Indice stratégique:** Je vous suggère de vous rappeler que: "${doc.clue || ''}". Cela vous donnera la clé principale.`;
+                } else if (lang === "pt") {
+                    return `💡 **Dica estratégica:** Pense sobre isto: "${doc.clue || ''}". Isso te dará o rumo principal para o resultado.`;
+                } else if (lang === "qu") {
+                    return `💡 **Yanapay wari:** Kayta yuyariy: "${doc.clue || ''}". Chaymi yanapasunki tarinapaq. ¡Allinllata qawariy!`;
+                } else {
+                    return `💡 **Strategic Clue:** Keep this in mind: "${doc.clue || ''}". This will give you the main direction you need. Give it a thought!`;
+                }
+            }
+
+            // Mode 4: IA Detective (Hace preguntas para que el estudiante descubra la respuesta)
+            if (mode === "detective") {
+                const questionText = doc.questions ? doc.questions.join("\n- ") : "...";
+                if (lang === "es") {
+                    return `🕵️‍♂️ **Modo Detective activado.** Para que descubras el misterio de la respuesta por ti mismo, analiza e intenta responder estas preguntas guía:\n- ${questionText}\nEscribe lo que creas y te diré si vas por buen camino.`;
+                } else if (lang === "fr") {
+                    return `🕵️‍♂️ **Mode Détective.** Pour découvrir le secret par vous-même, tentez de répondre à ces questions:\n- ${questionText}\nQu'en pensez-vous?`;
+                } else if (lang === "pt") {
+                    return `🕵️‍♂️ **Detetive da Aprendizagem.** Para que você encontre o resultado sozinho, responda a estas pistas em forma de perguntas:\n- ${questionText}\nMe diga o que você acha!`;
+                } else if (lang === "qu") {
+                    return `🕵️‍♂️ **IA Watuchiq yaykumun.** Yachayta kikin tarinaykipaqqa, kutichiy kay tapukuykunata:\n- ${questionText}\n¿Imatataq yuyachkanki?`;
+                } else {
+                    return `🕵️‍♂️ **Detective Mode active.** To discover the answer on your own, try to answer these guide questions:\n- ${questionText}\nLet me know your thoughts!`;
+                }
+            }
+
+            // Mode 5: IA Traductora (Convierte explicaciones complicadas en palabras sencillas)
+            if (mode === "traductora") {
+                return doc.analogy || doc.summary;
+            }
+
+            // Mode 6: IA Organizadora (Ordena las ideas y ayuda a planificar tareas)
+            if (mode === "organizadora") {
+                if (lang === "es") {
+                    return `🗂️ **Planificador y Organizador de Tareas:**\n\n- **Punto central del tema:**\n  * ${doc.summary}\n- **Plan para tus tareas o proyectos:**\n  1. Investiga la idea de: "${doc.clue}".\n  2. Realiza un esquema conceptual relacionando sus partes principales.\n  3. Aplica este conocimiento a tu ejercicio escolar actual.\n¿Quieres que armemos una lista de control (Check-list) personalizada de estudio?`;
+                } else if (lang === "fr") {
+                    return `🗂️ **Organisateur de Tâches:**\n\n- **Idée centrale:**\n  * ${doc.summary}\n- **Plan pour vos devoirs:**\n  1. Cherchez la clé: "${doc.clue || ''}".\n  2. Faites un schéma de relation.\n  3. Appliquez au devoir actuel.`;
+                } else if (lang === "pt") {
+                    return `🗂️ **Organizador de Ideias:**\n\n- **Essência do assunto:**\n  * ${doc.summary}\n- **Cronograma sugerido:**\n  1. Entenda: "${doc.clue || ''}".\n  2. Esboce um mapa mental das partes.\n  3. Conclua seu exercício prático.`;
+                } else if (lang === "qu") {
+                    return `🗂️ **IA Allichiq ruraykunapaq:**\n\n- **Hatun yuyaynin:**\n  * ${doc.summary}\n- **Yepay ñankuna ruranapaq:**\n  1. Yachay mask'ay: "${doc.clue || ''}".\n  2. Ruway huk llimpiy mapata.\n  3. Yupayta allchay kikiypis.`;
+                } else {
+                    return `🗂️ **Task & Idea Organizer:**\n\n- **Core Theme Summary:**\n  * ${doc.summary}\n- **Task Plan for your project/homework:**\n  1. Research the core clue: "${doc.clue || ''}".\n  2. Create a relationship diagram connecting the parts.\n  3. Apply this model to your current practice exercises.`;
+                }
+            }
+
+            // Mode 7: IA Entrenadora (Propone ejercicios de práctica y anima al estudiante)
+            if (mode === "entrenadora") {
+                const exerciseText = doc.exercise || "...";
+                if (lang === "es") {
+                    return `🏋️‍♂️ **¡Entrenamiento en marcha!** Para reforzar lo aprendido, te propongo el siguiente ejercicio práctico. Intenta resolverlo:\n\n${exerciseText}\n\nEscribe tu respuesta aquí abajo. ¡Ánimo, cada intento te hace más inteligente! 🚀`;
+                } else if (lang === "fr") {
+                    return `🏋️‍♂️ **Entraînement!** Pour renforcer vos compétences, essayez cet exercice:\n\n${exerciseText}\n\nDonnez votre réponse ci-dessous. Allez, vous pouvez le faire! 🚀`;
+                } else if (lang === "pt") {
+                    return `🏋️‍♂️ **Hora do Treino!** Resolva o seguinte exercício para consolidar seu aprendizado:\n\n${exerciseText}\n\nEscreva sua resposta e vamos verificar. Força, você consegue! 🚀`;
+                } else if (lang === "qu") {
+                    return `🏋️‍♂️ **Kallpachakuy yachaypi!** Aswan yachanapaqqa, allchay kay yepayta:\n\n${exerciseText}\n\nKutichiynykita qillqamuy kayman. ¡Qanqa allinmi kanki, rurayta atiwaqmi! 🚀`;
+                } else {
+                    return `🏋️‍♂️ **Training session active!** To reinforce your learning, solve the following practical exercise:\n\n${exerciseText}\n\nType your response below. Go ahead, practice makes perfect! 🚀`;
+                }
+            }
+
+            // Mode 8: IA Compañera (Explica, hace preguntas y repasa antes de un examen)
+            if (mode === "companera") {
+                const prepText = doc.exam_prep || doc.summary;
+                if (lang === "es") {
+                    return `📚 **Compañera de Estudio:** ¡Estudiemos juntos para esa evaluación! Mira, he preparado este resumen rápido para ti:\n\n"${prepText}"\n\nAntes de pasar al siguiente tema, déjame hacerte una pregunta rápida de repaso: ¿Qué es lo que más te llama la atención de esto? ¡Te leo y seguimos repasando!`;
+                } else if (lang === "fr") {
+                    return `📚 **Copain d'étude:** Révisons ensemble! Voici un résumé rapide:\n\n"${prepText}"\n\nQuestion rapide de contrôle: Pouvez-vous m'expliquer le point le plus important avec vos mots? Révisons ensemble!`;
+                } else if (lang === "pt") {
+                    return `📚 **Parceira de Revisão:** Vamos estudar juntos! Preparei esta síntese para você:\n\n"${prepText}"\n\nUma pergunta rápida de fixação: Qual você diria que é a parte mais importante? Me conta e revisamos mais!`;
+                } else if (lang === "qu") {
+                    return `📚 **Yachay Masi:** ¡Kuska yachasun examentaq! Kaymi huk huch'uy yachay resumisqa:\n\n"${prepText}"\n\nExamenpaq tapukuy: ¿Ima partetam aswan allinta intendinki? Qillqamuy rimarinanchikpaq!`;
+                } else {
+                    return `📚 **Study Partner:** Let's prepare together for your evaluation! Check out this quick review point I gathered for you:\n\n"${prepText}"\n\nBefore we move on, here is a quick review question: What stands out to you the most about this? Tell me and we'll keep reviewing!`;
+                }
+            }
+
+            return doc.summary;
+        }
+
+        // Build a dynamic general tutoring text in the target language
+        function getGeneralPromptResponse(topic, subject, mode, lang) {
+            const dictionary = {
+                es: {
+                    interna: `Analizando <mark>${topic}</mark> en <mark>${subject}</mark>. Los conceptos <mark>centrales</mark> clave y sus relaciones se basan en comprender la teoría principal. ¿Cuál de estas partes te gustaría analizar en detalle?`,
+                    brujula: `Para resolver tu duda sobre "${topic}" en ${subject}, te aconsejo:\n1. Revisa la definición teórica básica.\n2. Examina un caso real.\n3. Intenta explicarlo tú mismo. ¿Qué paso hacemos primero?`,
+                    pista: `Pista sobre "${topic}": recuerda relacionarlo con el origen del concepto o el tema principal de esta semana en ${subject}.`,
+                    detective: `¡Es una gran pregunta sobre "${topic}"! Pero dime, ¿qué hipótesis tienes al respecto? ¿Qué has leído en tu libro de ${subject} sobre esto?`,
+                    traductora: `En palabras sencillas: "${topic}" en ${subject} es como cuando divides una gran tarea en pasos más pequeños. No te compliques, ¡es muy fácil de asimilar!`,
+                    organizadora: `Plan de estudio para "${topic}" en ${subject}:\n- 📝 Idea principal\n- 🔍 Subconceptos y aplicaciones\n- 🏃 Ejercicio de práctica\n¿Por cuál prefieres comenzar hoy?`,
+                    entrenadora: `¡Es un reto excelente! Trabajar con "${topic}" requiere concentración. Intentemos resolver un pequeño ejercicio introductorio. ¿Te animas?`,
+                    companera: `¡Hola! Estudiar "${topic}" en ${subject} es super interesante. ¿Quieres que repasemos las preguntas típicas del examen para ver cómo estás preparado?`
+                },
+                en: {
+                    interna: `Analyzing <mark>${topic}</mark> in <mark>${subject}</mark>. The key <mark>core concepts</mark> and their relationships are based on understanding the main theory. Which of these parts would you like to review in detail?`,
+                    brujula: `To understand "${topic}" in ${subject}, I suggest these steps:\n1. Look up the basic theoretical definition.\n2. Look at a real case.\n3. Try to explain it in your own words. Which step shall we start with?`,
+                    pista: `Hint on "${topic}": remember to relate it to the root of the concept or the main theme in ${subject}.`,
+                    detective: `Great question about "${topic}"! But tell me, what is your hypothesis about it? What have you read about this in ${subject}?`,
+                    traductora: `Simply put: "${topic}" in ${subject} is like breaking down a large task into smaller, manageable pieces. Don't worry, it's simpler than it looks!`,
+                    organizadora: `Study plan for "${topic}" in ${subject}:\n- 📝 Main Idea\n- 🔍 Key sub-concepts & applications\n- 🏃 Practice quiz\nWhere should we start?`,
+                    entrenadora: `This is an excellent topic! Working with "${topic}" takes focus. Let's try a quick warm-up exercise together. Ready?`,
+                    companera: `Hey! Studying "${topic}" in ${subject} is really cool. Do you want to review the typical exam questions to see how prepared you are?`
+                },
+                fr: {
+                    interna: `Analyse de <mark>${topic}</mark> en <mark>${subject}</mark>. Les <mark>concepts clés</mark> et leurs relations reposent sur la théorie. Quelle partie souhaitez-vous analyser en détail?`,
+                    brujula: `Pour comprendre "${topic}" en ${subject}, je suggère:\n1. Revoir la définition théorique.\n2. Examiner un exemple réel.\n3. L'expliquer avec vos propres mots. Quelle étape commence-t-on?`,
+                    pista: `Indice sur "${topic}": pensez à le relier à l'idée principale vue dans le cours de ${subject}.`,
+                    detective: `C'est une excellente question sur "${topic}"! Mais d'après vous, quelle est l'explication? Qu'avez-vous déjà compris?`,
+                    traductora: `Pour faire simple: "${topic}" en ${subject}, c'est comme diviser un gros problème en petites étapes faciles. C'est très simple!`,
+                    organizadora: `Plan d'étude pour "${topic}" en ${subject}:\n- 📝 Idée principale\n- 🔍 Sous-concepts et applications\n- 🏃 Exercice d'application\nPar quoi commence-t-on?`,
+                    entrenadora: `C'est un excellent défi! L'étude de "${topic}" demande de la concentration. Essayons un petit exercice d'entraînement!`,
+                    companera: `Salut! Étudier "${topic}" en ${subject} est très intéressant. Veux-tu que nous passions en revue les questions d'examen courantes pour t'entraîner?`
+                },
+                pt: {
+                    interna: `Analisando <mark>${topic}</mark> na disciplina de <mark>${subject}</mark>. Os <mark>conceitos centrais</mark> fundamentais e suas relações. Qual parte gostaria de detalhar?`,
+                    brujula: `Para entender "${topic}" em ${subject}, recomendo:\n1. Veja a definição teórica básica.\n2. Observe um exemplo prático.\n3. Explique com suas próprias palavras. Qual passo escolhe primeiro?`,
+                    pista: `Dica sobre "${topic}": tente relacionar com a origem da ideia ou o assunto principal em ${subject}.`,
+                    detective: `Excelente pergunta sobre "${topic}"! Mas diga-me, o que você já supõe sobre isso? O que você já aprendeu nesta matéria?`,
+                    traductora: `Em poucas palavras: "${topic}" em ${subject} é como desmontar um brinquedo para ver como funciona por dentro. É muito simples!`,
+                    organizadora: `Esquema de estudo de "${topic}" em ${subject}:\n- 📝 Conceito principal\n- 🔍 Detalhes e aplicações práticas\n- 🏃 Exercício rápido\nQual vamos focar agora?`,
+                    entrenadora: `É um ótimo tema para treinar a mente! Estudar "${topic}" requer dedicação. Vamos tentar um pequeno exercício de teste?`,
+                    companera: `Olá! Estudar "${topic}" em ${subject} é muito legal. Quer revisar as perguntas que costumam cair na prova para praticar?`
+                },
+                qu: {
+                    interna: `Kaymanta yachachkani <mark>${topic}</mark> kay yachaypi: <mark>${subject}</mark>. Ukhu <mark>rimaykunata</mark> llimpinchik yachanapaq. ¿Ima partetam aswan allinta yachakuyta munanki?`,
+                    brujula: `Kay yachayta "${topic}" allinlla yachanapaqqa kay tapuykunata ruray:\n1. Definicionninta allinta qaway.\n2. Chiqap rurayta qaway.\n3. Kikin simiykiwan niy. ¿Mayqantam ruranchik qallarinapaq?`,
+                    pista: `Huch'uy yanapay kaymanta "${topic}": yuyariy ima rurasqanchikta yachay wasipi kay temamanta.`,
+                    detective: `¡Sumaq tapukuy kaymanta "${topic}"! Niyway: ¿imaynataq kawsan yuyayniykipi? ¿Imatataq yachankiñan?`,
+                    traductora: `Huch'uy simiwan nispaqa: "${topic}" kay yachaypiqa huk sasachakuyta huch'uy parteman t'ikray hinam. Facilmi kachkan!`,
+                    organizadora: `Allichay plan kay temapaq "${topic}":\n- 📝 Hatun yuyaynin\n- 🔍 Ruraykuna chaskiykunapas\n- 🏃 Yepay ruraykuna\n¿Mayqanwanmi qallarinki?`,
+                    entrenadora: `¡Kallpachakusun! Kay yachay "${topic}" allinmi kallpachakunapaq. Huk yepayta kuska rurasuntsu?`,
+                    companera: `¡Allillanchu yachaq masi! Kay "${topic}" yachakuyqa ancha sumaqmi. ¿Examenpaq tapukuykunata repasasun qawayta yachayniykita?`
+                }
+            };
+
+            const langDict = dictionary[lang] || dictionary.es;
+            return langDict[mode] || langDict.interna;
+        }
+
+        // MATH LOOKUPS BY LANGUAGE
+        const MATH_TEMPLATES = {
+            es: {
+                interna: (x, y, opName) => `Para resolver <mark>${x} ${opName} ${y}</mark>, estamos operando dos cantidades. Imagina que tienes <mark>${x} manzanas</mark> 🍎 y luego consigues <mark>${y} lápices</mark> ✏️. El total de juntar todo y contarlo... ¿cuánto te daría?`,
+                brujula: (x, y, opName) => `Para resolver ${x} ${opName} ${y}, sigue estos pasos:\n1. Empieza con el número ${x}.\n2. Cuenta ${y} números hacia adelante (o realiza la operación).\n¿A qué número llegas?`,
+                pista: (x, y, opName) => `Pista: El resultado es un número que está muy cerca de ${parseInt(x)+parseInt(y)-1} o ${parseInt(x)+parseInt(y)+1}. ¡Intenta calcularlo!`,
+                detective: (x, y, opName) => `Si tienes un grupo de ${x} elementos y le agregas ${y} más, ¿qué crees que pase con el total? ¿Cómo resolverías esta operación paso a paso?`,
+                traductora: (x, y, opName) => `Operar ${x} ${opName} ${y} es como juntar tus juguetes favoritos. Pones ${x} autitos en un lado, y ${y} pelotas en el otro. Luego cuentas todo junto. ¡Inténtalo!`,
+                organizadora: (x, y, opName) => `Plan de resolución:\n- Paso 1: Representa el número ${x} con objetos o dedos.\n- Paso 2: Representa el número ${y}.\n- Paso 3: Agrupa y cuenta todo junto. ¿Qué número obtienes?`,
+                entrenadora: (x, y, opName) => `¡Vamos a entrenar esa mente! Para resolver ${x} ${opName} ${y}, cuenta despacio. Una vez que lo descubras, te reto a resolver: ¿Cuánto es ${parseInt(x)+1} ${opName} ${parseInt(y)-1}?`,
+                companera: (x, y, opName) => `¡Hola! Estudiemos juntos. ${x} ${opName} ${y} es fácil. Si juntas ${x} dedos y ${y} dedos, ¿cuántos tienes en total? Dime tu respuesta y repasamos otra.`
+            },
+            en: {
+                interna: (x, y, opName) => `To solve <mark>${x} ${opName} ${y}</mark>, we are combining two quantities. Imagine you have <mark>${x} apples</mark> 🍎 and then you get <mark>${y} pencils</mark> ✏️. The total of putting everything together... what would it give you?`,
+                brujula: (x, y, opName) => `To solve ${x} ${opName} ${y}, follow these steps:\n1. Start with the number ${x}.\n2. Count ${y} numbers forward.\nWhat number do you reach?`,
+                pista: (x, y, opName) => `Hint: The result is a number very close to ${parseInt(x)+parseInt(y)-1} or ${parseInt(x)+parseInt(y)+1}. Give it a try!`,
+                detective: (x, y, opName) => `If you have a group of ${x} items and add ${y} more, what do you think happens to the total? How would you solve this step-by-step?`,
+                traductora: (x, y, opName) => `Doing ${x} ${opName} ${y} is like gathering your favorite toys. Put ${x} cars on one side, and ${y} balls on the other. Then count them all together. Give it a try!`,
+                organizadora: (x, y, opName) => `Resolution plan:\n- Step 1: Represent the number ${x} using objects or fingers.\n- Step 2: Represent the number ${y}.\n- Step 3: Group and count them all together. What number do you get?`,
+                entrenadora: (x, y, opName) => `Let's train that mind! To solve ${x} ${opName} ${y}, count carefully. Once you discover it, I challenge you: What is ${parseInt(x)+1} ${opName} ${parseInt(y)-1}?`,
+                companera: (x, y, opName) => `Hey! Let's study together. ${x} ${opName} ${y} is easy. If you put ${x} fingers and ${y} fingers together, how many do you have? Tell me and we'll practice another.`
+            }
+        };
+
+        const AI_MODES = {
+            interna: { name: "IA Linterna", emoji: "💡", color: "#ffca3a", instruction: "Ilumina las partes difíciles de un tema subrayándolas en amarillo (<mark>texto</mark>) para que se entiendan mejor." },
+            brujula: { name: "IA Brújula", emoji: "🧭", color: "#1976d2", instruction: "Indica al estudiante qué pasos seguir sin darle la respuesta directamente." },
+            pista: { name: "IA Pista", emoji: "🧩", color: "#ff9100", instruction: "Da pequeñas pistas cuando alguien se queda atascado buscando la respuesta." },
+            detective: { name: "IA Detective", emoji: "🕵️‍♂️", color: "#7b2cbf", instruction: "Hace preguntas para que el estudiante descubra la respuesta por sí mismo." },
+            traductora: { name: "IA Traductora", emoji: "🗣️", color: "#2ec4b6", instruction: "Convierte explicaciones complicadas en palabras muy sencillas." },
+            organizadora: { name: "IA Organizadora", emoji: "🗂️", color: "#ff007f", instruction: "Ordena las ideas y ayuda a planificar tareas y proyectos académicamente." },
+            entrenadora: { name: "IA Entrenadora", emoji: "🏋️‍♂️", color: "#ff4d4d", instruction: "Propone ejercicios de práctica del tema y anima al estudiante." },
+            companera: { name: "IA Compañera", emoji: "📚", color: "#00b4d8", instruction: "Explica brevemente, hace preguntas y repasa conceptos clave como un amigo antes de un examen." }
+        };
+
+        // EVENT LISTENERS SETUP
+        function setupEventListeners() {
+            dom.loginForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const email = dom.loginEmail.value.trim();
+                if (email) {
+                    handleLogin(email);
+                }
+            });
+
+            dom.btnBackDashboard.addEventListener("click", () => {
+                showSubView("dashboard");
+            });
+
+            dom.btnToggleSettings.addEventListener("click", () => {
+                dom.settingsDrawer.classList.add("open");
+                dom.drawerOverlay.classList.add("active");
+            });
+
+            const closeDrawer = () => {
+                dom.settingsDrawer.classList.remove("open");
+                dom.drawerOverlay.classList.remove("active");
+            };
+
+            dom.btnCloseSettings.addEventListener("click", closeDrawer);
+            dom.drawerOverlay.addEventListener("click", closeDrawer);
+
+            document.querySelectorAll(".helper-btn").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    const mode = btn.getAttribute("data-mode");
+                    switchAIMode(mode);
+                });
+            });
+
+            dom.chatInputForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                sendMessage();
+            });
+
+            dom.themePresets.forEach(dot => {
+                dot.addEventListener("click", () => {
+                    const theme = dot.getAttribute("data-theme");
+                    applyTheme(theme);
+                });
+            });
+
+            dom.colorPickerInput.addEventListener("input", (e) => {
+                applyTheme("custom", e.target.value);
+            });
+
+            dom.settingsLanguage.addEventListener("change", (e) => {
+                state.config.language = e.target.value;
+                updateApiStatusDisplay();
+                translateUI();
+                saveSettingsToStorage();
+            });
+
+            dom.settingsMemoryToggle.addEventListener("change", (e) => {
+                state.config.memoryEnabled = e.target.checked;
+                if (!state.config.memoryEnabled) {
+                    localStorage.removeItem("tutoria_chats");
+                    state.chatHistories = {};
+                } else {
+                    saveChatsToStorage();
+                }
+                saveSettingsToStorage();
+            });
+
+            dom.settingsVoiceToggle.addEventListener("change", (e) => {
+                state.config.voiceEnabled = e.target.checked;
+                if (!state.config.voiceEnabled) {
+                    window.speechSynthesis.cancel();
+                }
+                saveSettingsToStorage();
+            });
+
+            dom.geminiApiKey.addEventListener("input", (e) => {
+                state.config.geminiApiKey = e.target.value.trim();
+                updateApiStatusDisplay();
+                saveSettingsToStorage();
+            });
+
+            dom.btnClearChat.addEventListener("click", () => {
+                if (state.currentCourseId) {
+                    const course = getTranslatedCourse(state.currentCourseId);
+                    state.chatHistories[state.currentCourseId] = [
+                        {
+                            sender: "tutor",
+                            text: course.welcome,
+                            time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+                            mode: "interna"
+                        }
+                    ];
+                    saveChatsToStorage();
+                    renderChatMessages();
+                    
+                    const cleanAlertMsg = state.config.language === "en" ? "Chat cleared. ✨" :
+                                         state.config.language === "fr" ? "Chat effacé. ✨" :
+                                         state.config.language === "pt" ? "Histórico apagado. ✨" :
+                                         state.config.language === "qu" ? "Rimay pichasqa. ✨" :
+                                         "Historial de este curso limpiado. ✨";
+                    alert(cleanAlertMsg);
+                }
+            });
+
+            dom.btnFakeSubscription.addEventListener("click", () => {
+                dom.premiumModal.classList.add("open");
+            });
+
+            const closePremiumModal = () => {
+                dom.premiumModal.classList.remove("open");
+            };
+
+            dom.btnClosePremium.addEventListener("click", closePremiumModal);
+            
+            dom.btnBuyPremium.addEventListener("click", () => {
+                const premiumAlertMsg = state.config.language === "en" ? "Congratulations! 🎉 You activated Tutor IA Premium (Demo). You are now a lifetime PRO user." :
+                                        state.config.language === "fr" ? "Félicitations! 🎉 Abonnement Tutor IA Premium activé (Démo). Accès PRO à vie." :
+                                        state.config.language === "pt" ? "Parabéns! 🎉 Assinatura Tutor IA Premium ativa (Demo). Acesso PRO vitalício." :
+                                        state.config.language === "qu" ? "¡Kusa! 🎉 Tutor IA Premium nisqatam chaskinki (Demo). PRO yachaq kanki." :
+                                        "¡Felicitaciones! 🎉 Has activado el modo Tutor IA Premium (Demo). Ahora eres un estudiante PRO de por vida.";
+                alert(premiumAlertMsg);
+                closePremiumModal();
+            });
+
+            dom.btnLogout.addEventListener("click", () => {
+                closeDrawer();
+                state.currentUserEmail = "";
+                state.currentCourseId = null;
+                
+                dom.loginEmail.value = "";
+                dom.loginPassword.value = "";
+                
+                dom.mainApp.classList.remove("active");
+                dom.loginScreen.classList.add("active");
+                state.currentView = "login";
+            });
+        }
+    </script>
+</body>
+</html>
